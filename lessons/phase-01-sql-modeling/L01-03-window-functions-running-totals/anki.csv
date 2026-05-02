@@ -1,0 +1,8 @@
+L01-03-01	DE::Phase01::SQL	recall	Что возвращает lag для первой строки в partition?	NULL. Можно задать default: lag(col, 1, 0).	window;lag
+L01-03-02	DE::Phase01::SQL	discrimination	ROWS vs RANGE frame?	ROWS — физические N строк. RANGE — все строки с тем же ORDER BY значением. Default для ORDER BY — RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW.	window;frame
+L01-03-03	DE::Phase01::SQL	application	Running total — каноничный SQL?	sum(x) OVER (ORDER BY date ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW).	window;running-total
+L01-03-04	DE::Phase01::SQL	application	Rolling 7-day average?	avg(x) OVER (ORDER BY date ROWS BETWEEN 6 PRECEDING AND CURRENT ROW). 6 + текущая = 7.	window;rolling
+L01-03-05	DE::Phase01::SQL	application	Дни между заказами одного клиента?	order_ts - lag(order_ts) OVER (PARTITION BY customer_id ORDER BY order_ts).	window;gap
+L01-03-06	DE::Phase01::SQL	application	Cohort retention — структура?	CTE first_order (min order_ts per customer) → CTE order_with_cohort (days_since_signup) → GROUP BY cohort_day, days_since_signup, count distinct customer_id.	window;retention
+L01-03-07	DE::Phase01::SQL	failure-mode	Running total без ROWS — почему сюрприз с ties?	Default RANGE включает все строки с той же датой → значение «уже включая текущий день». Решение: ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW или GROUP BY date перед running.	window;ties;pitfall
+L01-03-08	DE::Phase01::SQL	discrimination	Window vs GROUP BY — когда GROUP BY быстрее?	Когда нужен только агрегат на группу (без per-row). Window требует sort partition; GROUP BY может hash-aggregate.	window;perf

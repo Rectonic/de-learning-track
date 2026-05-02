@@ -1,0 +1,14 @@
+{
+  "table": "orders",
+  "version": 1,
+  "fields": [
+    {"name": "order_id", "type": "string", "required": true},
+    {"name": "customer_id", "type": "string", "required": true},
+    {"name": "store_id", "type": "string", "required": true},
+    {"name": "amount_cents", "type": "int64", "required": true},
+    {"name": "currency", "type": "string", "required": true},
+    {"name": "status", "type": "string", "required": true},
+    {"name": "ordered_at", "type": "timestamp", "required": true},
+    {"name": "paid_at", "type": "timestamp", "required": false}
+  ]
+}

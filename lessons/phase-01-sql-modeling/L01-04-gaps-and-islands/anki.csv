@@ -1,0 +1,6 @@
+L01-04-01	DE::Phase01::SQL	recall	Что такое gaps & islands?	Класс задач: сгруппировать подряд идущие строки по условию. Islands = последовательности, gaps = пропуски.	gaps-islands
+L01-04-02	DE::Phase01::SQL	application	3-шаговый паттерн gaps & islands?	1) lag + флаг начала группы (например, гэп > X). 2) sum(flag) OVER (ORDER BY) = group_id. 3) GROUP BY group_id.	gaps-islands;pattern
+L01-04-03	DE::Phase01::SQL	application	Sessionization SQL для customer событий с таймаутом 30 мин?	flag = CASE WHEN ts - lag(ts) > '30 min' OR lag IS NULL THEN 1 ELSE 0 END; session_id = sum(flag) OVER (PARTITION BY customer_id ORDER BY ts).	sessionization
+L01-04-04	DE::Phase01::SQL	failure-mode	Почему OR lag IS NULL обязателен в sessionization флаге?	Первая строка customer'а должна быть session start. Без него cumulative sum для неё = 0, всё смещается.	gaps-islands;pitfall
+L01-04-05	DE::Phase01::SQL	application	Streak consecutive days — group anchor через row_number?	date - (row_number() OVER (PARTITION BY user ORDER BY date) || ' days')::interval. Одинаковый anchor → одна island.	streak;rownum
+L01-04-06	DE::Phase01::SQL	application	Найти missing IDs?	generate_series(min, max) LEFT JOIN table ON id WHERE table.id IS NULL — масштабируется лучше, чем NOT IN.	missing-ids

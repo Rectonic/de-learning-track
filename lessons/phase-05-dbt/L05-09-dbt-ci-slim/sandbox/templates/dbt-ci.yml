@@ -1,0 +1,64 @@
+name: dbt CI
+
+on:
+  pull_request:
+    paths:
+      - 'dbt/**'
+      - 'models/**'
+      - 'macros/**'
+      - 'tests/**'
+      - 'seeds/**'
+      - 'snapshots/**'
+      - 'dbt_project.yml'
+      - 'packages.yml'
+
+concurrency:
+  group: dbt-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install sqlfluff sqlfluff-templater-dbt
+      - run: sqlfluff lint models/ --dialect duckdb
+
+  slim-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dbt
+        run: pip install "dbt-duckdb==1.8.*"
+
+      - name: dbt deps
+        run: dbt deps
+
+      - name: Restore prod manifest
+        uses: actions/download-artifact@v4
+        with:
+          name: prod-manifest
+          path: ./prod-manifest
+        continue-on-error: true
+
+      - name: dbt build (slim)
+        env:
+          DBT_PROFILES_DIR: ./.dbt
+        run: |
+          if [ -f ./prod-manifest/manifest.json ]; then
+            dbt build \
+              --select state:modified+ state:modified.macros+ \
+              --defer \
+              --state ./prod-manifest \
+              --fail-fast
+          else
+            echo "No baseline manifest — running full build"
+            dbt build --fail-fast
+          fi

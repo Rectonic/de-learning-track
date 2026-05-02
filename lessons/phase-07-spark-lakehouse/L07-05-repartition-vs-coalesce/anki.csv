@@ -1,0 +1,6 @@
+l0705a01	DE::Phase07::Files	discrimination	repartition vs coalesce	Repartition: shuffle, точное N, balanced. Coalesce: без shuffle, объединяет соседние, только decrease, может быть unbalanced. Coalesce быстрее но менее предсказуемо.	spark;files
+l0705a02	DE::Phase07::Files	application	repartition перед partitionBy	repartition('date') или repartition(N, 'date') ПЕРЕД write.partitionBy('date'). Иначе каждый input partition создаст файл в каждой output → small files explosion.	spark;write
+l0705a03	DE::Phase07::Files	recall	Целевой Parquet file size	128MB-1GB. Меньше — overhead per-file. Больше — slow read. Bronze 128-512MB, Silver 256-512MB, Gold 128-256MB.	spark;files
+l0705a04	DE::Phase07::Files	failure-mode	coalesce(1) опасно	Одна task пишет всё. Нет параллелизма. Данные через одного executor. OOM или slow. Fix: пиши N + compact отдельно, или repartition(1) для upstream параллелизма.	spark;antipattern
+l0705a05	DE::Phase07::Files	application	После heavy filter	Coalesce(N) обычно хватает — partition'ы стали меньше, объединить дёшево. Repartition если результат сильно неравномерный — extra shuffle стоит балансу.	spark;files
+l0705a06	DE::Phase07::Files	application	repartitionByRange	Range partitioning по непрерывной колонке. Каждый файл = диапазон значений. Reader пропускает файлы при filter BETWEEN. Для time-series queries.	spark;files

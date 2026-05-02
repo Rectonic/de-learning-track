@@ -1,0 +1,6 @@
+l0801a01	DE::Phase08::Kafka	recall	KRaft mode	Kafka Raft — brokers сами хранят metadata в __cluster_metadata topic через Raft consensus. Заменяет ZooKeeper. Один компонент вместо двух.	kafka;kraft
+l0801a02	DE::Phase08::Kafka	recall	Kafka core terms	Broker = процесс Kafka. Topic = логическая категория. Partition = физическое разбиение (parallelism unit). Offset = позиция consumer в partition.	kafka;concepts
+l0801a03	DE::Phase08::Kafka	application	Consumer parallelism	= min(partitions, consumers in group). Каждый partition назначен одному consumer. Лишние consumers idle. Меньше = некоторые читают несколько partitions.	kafka;consumer-groups
+l0801a04	DE::Phase08::Kafka	application	Replication factor	Копии partition на разных broker'ах. Local dev RF=1. Prod RF=3 + min.insync.replicas=2. RF=1 = single point of failure.	kafka;reliability
+l0801a05	DE::Phase08::Kafka	failure-mode	ZooKeeper deprecated	Deprecated в Kafka 3.5, удалён в 4.0. Новые проекты — только KRaft. Confluent предоставляет ZK-to-KRaft migration tool.	kafka;deprecated
+l0801a06	DE::Phase08::Kafka	application	kafka-ui zachem	Web UI для topics/partitions/messages/consumer groups/lag/schema. Альтернативы Conduktor, Redpanda Console. Ускоряет debugging vs CLI.	kafka;tooling

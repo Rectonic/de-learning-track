@@ -1,0 +1,25 @@
+version: 2
+
+seeds:
+  - name: country_codes
+    description: "ISO-3166 alpha-2 country codes with region and primary currency"
+    config:
+      column_types:
+        country_code: varchar(2)
+        country_name: varchar(64)
+        region: varchar(8)
+        currency: varchar(3)
+    columns:
+      - name: country_code
+        description: "ISO-3166 alpha-2"
+        tests:
+          - not_null
+          - unique
+      - name: currency
+        description: "ISO-4217 alpha-3"
+        tests:
+          - not_null
+      - name: region
+        tests:
+          - accepted_values:
+              values: ['Americas', 'EMEA', 'APAC']

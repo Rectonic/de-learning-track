@@ -1,0 +1,8 @@
+l0205a01	DE::Phase02::Python	recall	tmp_path — что это	Built-in pytest fixture: уникальная папка на тест, авто-cleanup. Использовать всегда вместо хардкода /tmp/.	pytest;fixtures
+l0205a02	DE::Phase02::Python	recall	conftest.py — что туда	Общие фикстуры для всех тестов в папке и поддиректориях. DRY: не импортируешь фикстуры в каждый test_*.py.	pytest;fixtures
+l0205a03	DE::Phase02::Python	discrimination	Scope: function vs session	function (default) — новая на каждый тест, изолированно. session — одна на run, для дорогих setup (DB, testcontainer).	pytest;scope
+l0205a04	DE::Phase02::Python	failure-mode	`os.environ['X'] = 'y'` в тесте — что не так	Не откатывается между тестами. Используй `monkeypatch.setenv("X", "y")` — pytest откатит автоматически.	pytest;monkeypatch
+l0205a05	DE::Phase02::Python	discrimination	Unit vs integration	Unit: без сети/диска (или только tmp_path), миллисекунды, мокает API. Integration: реальный Postgres/MinIO через compose, секунды.	testing;layers
+l0205a06	DE::Phase02::Python	application	`parametrize` vs цикл for	Parametrize: каждый кейс — отдельный тест, точечный fail. Цикл: первый fail прерывает, в отчёте один тест.	pytest;parametrize
+l0205a07	DE::Phase02::Python	application	Когда vcrpy/respx	respx — для unit-тестов httpx, мок. vcrpy — для integration: записал реальный вызов в YAML cassette → replay без сети.	pytest;vcr
+l0205a08	DE::Phase02::Python	application	pytest.mark.slow — что даёт	В pyproject `addopts = "-m 'not slow'"` → быстрый default. `pytest -m slow` — nightly полный набор.	pytest;markers

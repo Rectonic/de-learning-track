@@ -1,0 +1,66 @@
+# === Python ===
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+env/
+*.egg-info/
+dist/
+build/
+
+# === Secrets / config ===
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+*.p12
+credentials.json
+service-account*.json
+.aws/
+.gcloud/
+
+# === DE artifacts ===
+*.duckdb
+*.duckdb.wal
+*.duckdb.tmp
+data/
+catalog/
+spark-warehouse/
+metastore_db/
+derby.log
+
+# === Terraform ===
+*.tfstate
+*.tfstate.*
+.terraform/
+.terraform.lock.hcl
+crash.log
+
+# === IDE / OS ===
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# === Logs ===
+*.log
+logs/
+
+# === dbt ===
+target/
+dbt_packages/
+logs/
+
+# === Airflow ===
+airflow/logs/
+airflow/airflow.db
+airflow/airflow.cfg

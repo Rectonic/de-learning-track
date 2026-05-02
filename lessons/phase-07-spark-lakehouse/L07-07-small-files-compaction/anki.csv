@@ -1,0 +1,5 @@
+l0707a01	DE::Phase07::Compaction	recall	Small files problem	Тысячи файлов <1MB. listFiles + open() overhead доминирует. avg < 64MB = problem. Spark UI: thousands of tasks по <1MB.	spark;compaction
+l0707a02	DE::Phase07::Compaction	application	Target file size	Batch: 128MB – 1GB. Streaming: 64–256MB. Iceberg/Delta OPTIMIZE default 512MB. >2GB плохо для broadcast/recovery.	spark;sizing
+l0707a03	DE::Phase07::Compaction	application	Idempotent compaction	read partition → repartition(rows/1M) → write.mode(overwrite). Использовать partitionOverwriteMode=dynamic для atomic.	spark;idempotency
+l0707a04	DE::Phase07::Compaction	discrimination	Compaction в table formats	Iceberg: CALL system.rewrite_data_files. Delta: OPTIMIZE table. MVCC = atomic. Один SQL вместо Spark job.	iceberg;delta
+l0707a05	DE::Phase07::Compaction	failure-mode	Streaming small files	30-sec triggers → 2.5M tiny files за месяц. Fix: больший trigger interval, foreachBatch, migrate на Iceberg auto-compaction.	streaming;antipattern

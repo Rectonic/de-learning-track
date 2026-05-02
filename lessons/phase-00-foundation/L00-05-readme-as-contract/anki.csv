@@ -1,0 +1,6 @@
+L00-05-01	DE::Phase00::Docs	recall	7 секций канонического README в DE-проекте?	1) Title + tagline + badges, 2) Why this exists, 3) Quick start, 4) Architecture, 5) Project structure, 6) Operations, 7) Contributing / Decisions.	readme;structure
+L00-05-02	DE::Phase00::Docs	recall	Какие 4 вопроса README должен закрыть в первые 30 секунд?	Что это / для кого / как запустить / куда смотреть дальше.	readme;mental-model
+L00-05-03	DE::Phase00::Docs	discrimination	Чем README отличается от ADR?	README = контракт «что и как». ADR = append-only запись «почему мы выбрали X вместо Y». README обновляется при изменении интерфейса; ADR не редактируется — пишется новый, который deprecates старый.	readme;adr
+L00-05-04	DE::Phase00::Docs	application	Quick Start критерий «хорошо»?	≤5 команд, запускается на чистой машине за <10 минут, ссылается на `make help` для деталей.	readme;quickstart
+L00-05-05	DE::Phase00::Docs	failure-mode	Что НЕ должно быть в README?	История проекта, roadmap на год, OS-инструкции по установке, TODO-разработчика, длинные ADR-аргументы. Вынеси в CHANGELOG, Issues, onboarding-doc, ADR.	readme;antipattern
+L00-05-06	DE::Phase00::Docs	application	Read-aloud test для README?	Прочитать вслух за 90 секунд. Не вмещаешься — режь лишнее. Быстрый санитарный check на длину и плотность.	readme;test

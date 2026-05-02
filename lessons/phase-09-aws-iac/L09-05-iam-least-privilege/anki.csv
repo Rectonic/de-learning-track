@@ -1,0 +1,6 @@
+l0905a01	DE::Phase09::IAM	recall	4 части IAM policy statement.	Principal (кто, resource-based), Action (что, e.g. s3:GetObject), Resource (ARN), Condition (когда, MFA/IP/VPCe). Effect = Allow/Deny.	iam,policy
+l0905a02	DE::Phase09::IAM	discrimination	Identity-based vs resource-based policy.	Identity = на user/role/group. Resource = на ресурсе (S3 bucket policy, KMS). Cross-account = нужны ОБЕ стороны.	iam,policy
+l0905a03	DE::Phase09::IAM	failure-mode	Почему Resource: "*" на S3 опасен.	Любой bucket в account'е. Bug в коде → читает чужие данные. Правильно: arn:aws:s3:::retail360-* или конкретные ARNs. Defense in depth.	iam,security,failure-mode
+l0905a04	DE::Phase09::IAM	recall	STS AssumeRole для pipeline service (Glue/Lambda/EC2).	Trust policy на role: Principal Service glue.amazonaws.com → role.assume_role_policy. Без неё сервис не сможет действовать от имени role.	iam,sts
+l0905a05	DE::Phase09::IAM	application	Полезные IAM conditions для DE pipeline.	aws:SourceVpce (только VPCe), aws:MultiFactorAuthPresent (MFA), aws:RequestedRegion (region cap), s3:x-amz-server-side-encryption (force SSE), aws:PrincipalTag/Project.	iam,conditions
+l0905a06	DE::Phase09::IAM	application	Как проверить IAM policy без запуска кода.	1) aws iam simulate-principal-policy CLI. 2) IAM Policy Simulator UI. 3) AWS Access Analyzer (статический). 4) tfsec в CI.	iam,testing

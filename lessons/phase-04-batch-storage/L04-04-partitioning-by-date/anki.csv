@@ -1,0 +1,6 @@
+l0404a01	DE::Phase04::Storage	recall	Hive-style partitioning	Partition col → directory `key=value/`. Engine читает path для значения col → filter pushdown без чтения файла.	hive;partitioning
+l0404a02	DE::Phase04::Storage	application	Когда partition by col	Col часто в WHERE + cardinality 30–3650. Date по дням для 1–10 лет — sweet spot.	partitioning;cardinality
+l0404a03	DE::Phase04::Storage	recall	Partition pruning	Engine matches WHERE filter к directory names → читает только matching dirs. ×100–1000 IO reduction.	pruning;query
+l0404a04	DE::Phase04::Storage	failure-mode	Partition by customer_id	100k cardinality → 100k dirs со small files. Slow IO + metadata overhead. Решение: partition by date + sort by customer внутри.	partitioning;antipattern
+l0404a05	DE::Phase04::Storage	application	pyarrow write_to_dataset	root_path, partition_cols=["order_date"], existing_data_behavior. Создаёт Hive structure.	pyarrow;parquet
+l0404a06	DE::Phase04::Storage	failure-mode	Over-partition example	order_date/hour/minute для batch → small files. Penalty: filesystem metadata, slow listings.	over-partitioning;small-files

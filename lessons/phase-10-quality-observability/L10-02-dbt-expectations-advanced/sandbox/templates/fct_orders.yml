@@ -1,0 +1,75 @@
+version: 2
+
+models:
+  - name: fct_orders
+    description: Tier 1 fact — все orders.
+    meta:
+      tier: 1
+      owner: boris
+      severity_on_fail: P1
+    config:
+      contract:
+        enforced: true
+    tests:
+      - dbt_expectations.expect_compound_columns_to_be_unique:
+          column_list: [order_date, order_id]
+          config:
+            severity: error
+            store_failures: true
+      - dbt_expectations.expect_table_row_count_to_be_between:
+          min_value: 100
+          max_value: 10000000
+      - dbt_expectations.expect_row_values_to_have_recent_data:
+          column_name: loaded_at
+          datepart: hour
+          interval: 4
+          config:
+            severity: error
+            error_if: ">0"
+
+    columns:
+      - name: order_id
+        data_type: varchar
+        tests:
+          - not_null
+          - dbt_expectations.expect_column_value_lengths_to_be_between:
+              min_value: 8
+              max_value: 64
+
+      - name: amount
+        data_type: numeric
+        tests:
+          - not_null
+          - positive_amount       # custom generic из tests/generic/
+          - dbt_expectations.expect_column_values_to_be_between:
+              min_value: 0
+              max_value: 100000
+              row_condition: "country = 'US'"
+              strictly: false
+              config:
+                store_failures: true
+          - dbt_expectations.expect_column_mean_to_be_between:
+              min_value: 10
+              max_value: 1000
+              config:
+                severity: warn
+                warn_if: ">0"
+
+      - name: country
+        data_type: varchar
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['US', 'CA', 'UK', 'DE', 'FR']
+
+      - name: email
+        data_type: varchar
+        tests:
+          - dbt_expectations.expect_column_values_to_match_regex:
+              regex: "^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$"
+              row_condition: "email IS NOT NULL"
+
+      - name: loaded_at
+        data_type: timestamp
+        tests:
+          - not_null

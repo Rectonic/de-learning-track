@@ -1,0 +1,6 @@
+l0806a01	DE::Phase08::Watermark	recall	Event vs processing time	Event time = когда произошло (payload). Processing time = когда Spark получил. Streaming aggregations работают по event time для корректности.	streaming;time
+l0806a02	DE::Phase08::Watermark	application	Watermark formula	max(event_time) - tolerated_delay. Spark не принимает events с event_time < watermark. Trade-off correctness vs memory. Без watermark = OOM.	streaming;watermark
+l0806a03	DE::Phase08::Watermark	discrimination	Window types	Tumbling: непересекающиеся одинаковой длины. Sliding: пересекающиеся (10-min slide 1-min). Session: динамическая длина, N min inactivity закрывает.	streaming;windows
+l0806a04	DE::Phase08::Watermark	application	Output mode для windowed	append = окно финализировано (production sink). update = окно изменилось (preview). complete = вся таблица (memory hazard).	streaming;output-modes
+l0806a05	DE::Phase08::Watermark	failure-mode	Late event drop	event_time < watermark = DROPPED silent. Аудит через df.observe или counter. Quarantine sink альтернатива для review.	streaming;late
+l0806a06	DE::Phase08::Watermark	failure-mode	State exponential growth	Нет watermark или слишком длинный. State хранит все windows forever. Fixes: добавить watermark, понизить cardinality, увеличить trigger interval.	streaming;memory

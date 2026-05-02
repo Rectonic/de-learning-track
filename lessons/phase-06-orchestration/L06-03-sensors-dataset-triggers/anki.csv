@@ -1,0 +1,6 @@
+l0603a01	DE::Phase06::Sensors	discrimination	poke vs reschedule vs deferrable	poke: держит slot. reschedule: освобождает, перепланируется. deferrable=True: async через triggerer, не ест workers. Default для prod = deferrable.	airflow;sensors
+l0603a02	DE::Phase06::Sensors	failure-mode	Worker starvation	Poke-sensors забили все worker slots → новые tasks не стартуют. Симптом: scheduler queued, runs не двигаются. Fix: deferrable=True.	airflow;ops
+l0603a03	DE::Phase06::Sensors	discrimination	Dataset vs Sensor	Dataset: декларативный артефакт, auto-trigger downstream при outlets. Sensor: активный polling условия. Dataset для inter-DAG, Sensor для внешних событий.	airflow;datasets
+l0603a04	DE::Phase06::Sensors	failure-mode	Outlets без trigger downstream	1) Producer task не SUCCESS. 2) Consumer disabled в UI. 3) Schedule не [Dataset]. 4) URI mismatch (символ-в-символ).	airflow;datasets
+l0603a05	DE::Phase06::Sensors	application	ExternalTaskSensor когда	Legacy Airflow <2.4 или нужна точная привязка к execution_date другого DAG'а. В новых — Datasets лучше.	airflow;legacy
+l0603a06	DE::Phase06::Sensors	recall	Dataset AND-условие	Consumer schedule=[D1, D2] — триггерится когда оба Dataset обновились. Превращает Airflow в event-driven с AND-зависимостями.	airflow;datasets

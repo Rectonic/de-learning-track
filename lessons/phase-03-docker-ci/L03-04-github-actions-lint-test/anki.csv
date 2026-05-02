@@ -1,0 +1,6 @@
+l0304a01	DE::Phase03::CI	discrimination	push trigger vs pull_request	push: на каждый commit в указанные branches. PR: при открытии/обновлении PR, в контексте merged state. Обычно нужны оба.	github-actions;triggers
+l0304a02	DE::Phase03::CI	failure-mode	`uses: actions/setup-python@main`	Supply chain risk: автор может изменить behavior. Pin: `@v5` minimum, лучше sha digest. Dependabot обновляет.	github-actions;security
+l0304a03	DE::Phase03::CI	application	Pip cache в setup-python	`with: cache: pip` — кэш привязан к hash requirements.txt. Экономит 1-2 мин на runs повторно.	github-actions;cache
+l0304a04	DE::Phase03::CI	failure-mode	CI без branch protection	Косметический. Можно merge с красным CI. Включай protection требуя passing CI после первого зелёного run.	github;branch-protection
+l0304a05	DE::Phase03::CI	application	lint и test — отдельные jobs	Параллельно → быстрее. Lint падение не блокирует test (видишь оба сразу). Один job — test зависит от lint.	github-actions;parallel
+l0304a06	DE::Phase03::CI	recall	workflow_dispatch — что	Trigger для manual run из GitHub UI. Для maintenance/manual deploy. Можно input parameters передавать.	github-actions;dispatch

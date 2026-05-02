@@ -1,0 +1,7 @@
+l0502a01	DE::Phase05::dbt	recall	4 built-in generic tests	not_null, unique, accepted_values, relationships. Декларативные в schema.yml. Re-usable.	dbt;tests
+l0502a02	DE::Phase05::dbt	discrimination	Generic vs singular tests	Generic: parameterized macro в YAML. Singular: SQL file в tests/, custom logic, один conditional. Generic — re-usable.	dbt;tests
+l0502a03	DE::Phase05::dbt	recall	dbt source freshness	max(loaded_at_field) vs now(). warn_after / error_after thresholds. Alerting когда upstream stale.	dbt;freshness
+l0502a04	DE::Phase05::dbt	application	--store-failures	dbt записывает violating rows в audit table dbt_test__failures.X. SELECT * для debug вместо угадывания.	dbt;debug
+l0502a05	DE::Phase05::dbt	discrimination	doc blocks vs inline	doc blocks: re-usable, multi-line markdown, {{ doc("name") }}. Inline: short. Для business rules — blocks.	dbt;docs
+l0502a06	DE::Phase05::dbt	recall	dbt docs source files	target/manifest.json + catalog.json. dbt docs generate → dbt docs serve на :8080.	dbt;docs
+l0502a07	DE::Phase05::dbt	failure-mode	unique test fail на order_id	Pagination duplicate в bronze. Fix: dedup pattern в staging — row_number() over (partition by order_id order by ingested_at desc).	dbt;dedup

@@ -1,0 +1,7 @@
+l0608a01	DE::Phase06::Incident	recall	5 фаз incident protocol	Contain → Diagnose → Mitigate → Recover → Postmortem. Containment ПЕРВЫЙ, не диагностика. Остановить кровотечение, потом думать.	incident;protocol
+l0608a02	DE::Phase06::Incident	application	Containment в DE	Pause downstream/upstream чтобы инцидент не разъехался. Защитить BI dashboards и consumers от stale/wrong данных. До любой диагностики.	incident;containment
+l0608a03	DE::Phase06::Incident	recall	UI debug stack	Graph view (что failed) → click task → Logs (stack trace) → Rendered Template (что подставилось в {{ds}}) → XCom (inter-task values).	airflow;debugging
+l0608a04	DE::Phase06::Incident	failure-mode	Postmortem без blame	Timeline UTC + 5 whys + impact + action items с owner+deadline. Без обвинения людей. Фокус на system, не на person.	incident;postmortem
+l0608a05	DE::Phase06::Incident	application	Минимум action items	Prevention (тест/защита), Detection (быстрее заметить), Recovery (быстрее восстановить). По одному каждого типа минимум, как concrete tickets.	incident;actions
+l0608a06	DE::Phase06::Incident	discrimination	Mitigate vs Recover	Mitigate: вернуть пользователей в рабочее состояние (quick fix). Recover: восстановить данные (backfill, валидация). Mitigate раньше — пользователи важнее.	incident;recovery
+l0608a07	DE::Phase06::Incident	application	5 whys пример	Failed → почему: code crashed на NaN. Почему NaN: divide by 0. Почему 0: API вернул empty. Почему empty: их maintenance. Почему не знали: нет freshness alert. → Action: добавить freshness check.	incident;rca

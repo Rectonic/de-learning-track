@@ -1,0 +1,50 @@
+set shell := ["bash", "-cu"]
+
+python := "uv run python"
+pytest := "uv run pytest"
+ruff   := "uv run ruff"
+
+default:
+    @just --list
+
+# Install Python deps with uv
+install:
+    uv sync --extra dev
+
+# Start local stack (postgres + minio)
+up:
+    docker compose up -d
+    @echo "Stack is up. Run 'just seed' next."
+
+# Stop stack, keep volumes
+down:
+    docker compose down
+
+# Stop stack AND wipe volumes
+clean:
+    docker compose down -v
+    rm -rf .pytest_cache .ruff_cache
+
+# Load sample data
+seed rows="1000":
+    {{python}} -m retail360 seed --rows {{rows}}
+
+# Run main CLI workflow
+run:
+    {{python}} -m retail360 run
+
+# Run pytest
+test:
+    {{pytest}} -v
+
+# Run ruff lint
+lint:
+    {{ruff}} check src tests
+
+# Auto-format code
+fmt:
+    {{ruff}} format src tests
+    {{ruff}} check --fix src tests
+
+# Lint + test
+ci: lint test

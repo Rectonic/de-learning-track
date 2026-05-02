@@ -1,0 +1,8 @@
+l0201a01	DE::Phase02::Python	recall	Зачем type hints в Python?	Контракт функции явно, IDE/mypy ловят ошибки до прогона. В DE особенно ценны для интерфейсов между модулями.	typing;mypy
+l0201a02	DE::Phase02::Python	recall	Почему pathlib.Path вместо str?	Cross-platform separators, .exists/.parent/.suffix/.glob методы, нет ошибок string concatenation на Windows. Никаких os.path.join.	pathlib
+l0201a03	DE::Phase02::Python	discrimination	print vs logger.info vs raise	print — CLI-вывод пользователю (только __main__). logger.info — operational events. warning — recoverable. error — failure, нужен investigation. raise — failure + останавливаем.	logging;levels
+l0201a04	DE::Phase02::Python	application	Settings dataclass + from_env	Единая точка чтения env vars, frozen=True = immutable, fail-fast (os.environ['X'] вместо .get) при отсутствии required переменной. Никакого os.environ россыпью.	config;env
+l0201a05	DE::Phase02::Python	discrimination	Iterable vs list в type hint	Iterable шире — принимает list, tuple, generator, set. Не заставляет caller материализовать в память.	typing;abc
+l0201a06	DE::Phase02::Python	failure-mode	disable_existing_loggers в dictConfig	True (default!) выключает все сторонние логгеры (requests, sqlalchemy). Почти всегда хочешь False — они должны наследовать root config.	logging;dictconfig
+l0201a07	DE::Phase02::Python	recall	X | None vs Optional[X]	Python 3.10+ syntax, читаемо без import. Optional — legacy. Унифицировано с union types.	typing;optional
+l0201a08	DE::Phase02::Python	discrimination	object vs Any для unknown JSON	Any отключает type-check; object сохраняет — mypy потребует isinstance/cast. Any = «доверяю», object = «не знаю, проверю».	typing;any

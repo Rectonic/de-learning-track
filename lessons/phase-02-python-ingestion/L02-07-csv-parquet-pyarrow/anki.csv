@@ -1,0 +1,7 @@
+l0207a01	DE::Phase02::Python	discrimination	CSV vs Parquet — главное отличие	CSV: row-major, нет типов. Parquet: column-major + row groups + типизирован → column pruning и predicate pushdown.	parquet;csv
+l0207a02	DE::Phase02::Python	failure-mode	`pa.Table.from_pylist(rows)` без schema	Inferring нестабилен с None/mixed types — один файл получит `null`, другой `timestamp` → reader падает. Всегда explicit `pa.schema`.	pyarrow;schema
+l0207a03	DE::Phase02::Python	application	Когда использовать CSV/JSONL	Debug (cat|head), quarantine (произвольная схема), семплы для не-DE людей, vendor source. Не для analytics.	parquet;use-case
+l0207a04	DE::Phase02::Python	recall	Что такое row group	Блок строк ~128MB со своими min/max statistics. Reader skip-ает целиком если фильтр не пересекается с диапазоном.	parquet;row-group
+l0207a05	DE::Phase02::Python	discrimination	Snappy vs zstd	Snappy: быстрый decompress, default для горячих. zstd L3: лучше ratio, чуть медленнее, для cold/архивных данных.	parquet;compression
+l0207a06	DE::Phase02::Python	recall	Dictionary encoding	Для low-cardinality колонок (статус, страна, валюта). Default включён в pyarrow. Снижает размер в разы.	parquet;encoding
+l0207a07	DE::Phase02::Python	failure-mode	Без atomic write parquet	Reader может схватить tmp файл с недописанным footer → CorruptedFooter. tmp+rename гарантирует видимость полного файла.	parquet;atomicity

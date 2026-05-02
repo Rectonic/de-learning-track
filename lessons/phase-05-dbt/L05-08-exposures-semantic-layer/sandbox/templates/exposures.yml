@@ -1,0 +1,37 @@
+version: 2
+
+exposures:
+  - name: weekly_revenue_dashboard
+    type: dashboard
+    maturity: high
+    url: https://looker.company.com/dashboards/42
+    description: "Weekly revenue trends, used by exec team. Refresh Mondays 8am UTC."
+    depends_on:
+      - ref('fct_orders')
+      - ref('dim_customers')
+    owner:
+      name: Analytics Team
+      email: analytics@retail360.test
+
+  - name: ml_churn_model_features
+    type: ml
+    maturity: medium
+    description: "Churn prediction features. Trained weekly."
+    depends_on:
+      - ref('dim_customers')
+      - ref('fct_orders')
+    owner:
+      name: ML Team
+      email: ml@retail360.test
+
+  - name: customer_360_api
+    type: application
+    maturity: high
+    url: https://api.retail360.test/v2/customers
+    description: "Customer 360 read-API for support tools"
+    depends_on:
+      - ref('dim_customers')
+      - ref('fct_orders')
+    owner:
+      name: Backend
+      email: be@retail360.test

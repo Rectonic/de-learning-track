@@ -1,0 +1,8 @@
+l0203a01	DE::Phase02::Python	failure-mode	Default timeout в HTTP клиентах	None — wait forever. Один зависший request останавливает pipeline. Всегда explicit: (connect, read) tuple, например (5, 30).	http;timeout
+l0203a02	DE::Phase02::Python	discrimination	Какие HTTP статусы retry?	Retry: 5xx, 429 (с Retry-After), ConnectionError, Timeout. НЕ retry: 4xx — это твой баг (bad request, auth, permissions, not found).	http;retry-classification
+l0203a03	DE::Phase02::Python	recall	Зачем jitter в backoff?	Без jitter все клиенты ретраят одновременно → thundering herd → снова перегрузка. Jitter ±10% раскидывает повторы во времени.	backoff;jitter
+l0203a04	DE::Phase02::Python	application	Pagination generator-based	yield from page['data']; продолжать пока есть next_cursor. Не загружать всё в память. Работает одинаково на 100 и 100M записей.	pagination;generator
+l0203a05	DE::Phase02::Python	failure-mode	Что НЕ логировать в HTTP клиенте	Authorization header, api keys, query params с tokens, full response body (PII). Логировать: method, url, status, attempt, duration.	logging;security
+l0203a06	DE::Phase02::Python	application	Что делать с 429?	Прочитать Retry-After header (секунды или HTTP-date) — wait именно столько. Без header — exp backoff. Если 429 повторяется — снизить concurrency.	rate-limit;retry-after
+l0203a07	DE::Phase02::Python	discrimination	requests vs httpx vs aiohttp	requests — sync, проверенный default. httpx — sync+async, лучше типизирован, modern, рекомендую. aiohttp — только async, для high-concurrency.	http;libraries
+l0203a08	DE::Phase02::Python	recall	Что такое retry budget	Лимит max attempts ИЛИ max total time на операцию. Без budget retry бесконечно блокирует pipeline на degraded API. Guard rail.	retry;budget

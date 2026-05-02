@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Editors
+.vscode/
+.idea/
+.cursor/
+*.swp
+.DS_Store
+
+# Obsidian local state (keep workspace clean across machines)
+.obsidian/workspace*
+.obsidian/cache
+
+# Sandbox runtime artifacts
+**/sandbox/**/data/**
+**/sandbox/**/.local/
+**/sandbox/**/_runtime/
+*.duckdb
+*.duckdb.wal
+
+# Recordings (capstone defense — large media)
+recordings/
+*.mp4
+*.webm
+*.mov
+
+# Anki rebuild artifact (regenerable)
+# anki/master.tsv  # commit this — it's the importable deck
+
+# Secrets
+.env
+.env.local
+*.pem
+*.key

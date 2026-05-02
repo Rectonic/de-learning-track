@@ -1,0 +1,6 @@
+l0305a01	DE::Phase03::CI	recall	GHCR — почему default	GitHub Container Registry. Бесплатно для public, integrated с GITHUB_TOKEN, нет setup. Docker Hub имеет rate limits, ECR платный.	ghcr;registry
+l0305a02	DE::Phase03::CI	application	Image tagging strategy	`:main` (mutable), `:sha-<short>` (immutable, rollback), `:v1.2.3` (release). Production pin-ит sha — воспроизводимо.	docker;tags
+l0305a03	DE::Phase03::CI	application	BuildKit GHA cache	`cache-to: type=gha,mode=max` + `cache-from: type=gha`. Слои кэшируются между runs → секундный rebuild при unchanged deps.	docker;cache
+l0305a04	DE::Phase03::CI	failure-mode	Push в GHCR — `permissions:`	GITHUB_TOKEN по default read-only. `permissions: packages: write` обязательно в workflow для push.	github-actions;permissions
+l0305a05	DE::Phase03::CI	failure-mode	`:latest` only — почему плохо	Mutable: production pull-ит сегодня одно, через неделю другое. Use sha-tag для production immutability.	docker;tags
+l0305a06	DE::Phase03::CI	application	Multi-platform build	`platforms: linux/amd64,linux/arm64`. Для dev на M-series + prod x86. Manifest list в registry, pull автоматически выберет.	docker;multiplatform

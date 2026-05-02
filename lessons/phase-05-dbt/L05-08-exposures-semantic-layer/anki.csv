@@ -1,0 +1,6 @@
+l0508a01	DE::Phase05::dbt	recall	Exposure что	Metadata о downstream consumer (dashboard/ML/API). Lineage до consumer. Не materializes.	dbt;exposure
+l0508a02	DE::Phase05::dbt	recall	5 типов exposure	dashboard, notebook, analysis, ml, application.	dbt;exposure
+l0508a03	DE::Phase05::dbt	application	dbt build --select +exposure	Builds + tests все upstream от exposure. «Обновить всё нужное для weekly dashboard» одной командой.	dbt;build
+l0508a04	DE::Phase05::dbt	recall	Semantic layer / metrics	Single source of truth для KPI. BI и ad-hoc используют same calc. Не каждый аналитик пишет свою формулу.	dbt;metrics
+l0508a05	DE::Phase05::dbt	discrimination	Measure vs metric	Measure: aggregate в semantic_model (sum amount). Metric: composition measures+filters+dimensions (weekly_revenue).	dbt;metrics
+l0508a06	DE::Phase05::dbt	application	Impact analysis column drop	dbt ls --select +column:X --resource-type exposure. Affected dashboards/ML/API.	dbt;impact

@@ -1,0 +1,11 @@
+country_code,country_name,region,currency
+US,United States,Americas,USD
+CA,Canada,Americas,CAD
+MX,Mexico,Americas,MXN
+BR,Brazil,Americas,BRL
+GB,United Kingdom,EMEA,GBP
+DE,Germany,EMEA,EUR
+FR,France,EMEA,EUR
+JP,Japan,APAC,JPY
+AU,Australia,APAC,AUD
+SG,Singapore,APAC,SGD

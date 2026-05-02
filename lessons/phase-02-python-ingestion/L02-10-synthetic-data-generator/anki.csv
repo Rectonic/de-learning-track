@@ -1,0 +1,6 @@
+l0210a01	DE::Phase02::Python	recall	Synthetic data — зачем seed	Reproducibility: тот же seed → тот же dataset → одинаковые sha артефактов у разных разработчиков → стабильные тесты.	synthetic;seed
+l0210a02	DE::Phase02::Python	failure-mode	Faker.seed() — что не покрывает	Не покрывает random.choices/numpy.random. Фиксируй каждый RNG отдельно: random.seed, np.random.seed, Faker.seed.	synthetic;faker
+l0210a03	DE::Phase02::Python	application	Referential integrity при генерации	Сначала dimensions, сохрани IDs, дальше facts — `random.choice(ids)`. Не генерируй FK через Faker без membership check.	synthetic;ri
+l0210a04	DE::Phase02::Python	application	Неравномерные распределения — зачем	Pareto/seasonal/peak hours = production-realistic skew. Uniform random не ловит баги, которые ловит реальный перекос.	synthetic;distributions
+l0210a05	DE::Phase02::Python	application	Partitioning сразу при генерации	`order_date=YYYY-MM-DD/` → можно учиться pruning, incremental, backfill. Один монофайл на 300k = нерелевантный sandbox.	synthetic;partitioning
+l0210a06	DE::Phase02::Python	failure-mode	`uuid.uuid4()` для seeded synthetic	uuid4 использует system entropy — не контролируется. Используй `uuid.UUID(int=rng.getrandbits(128))` для воспроизводимости.	synthetic;uuid

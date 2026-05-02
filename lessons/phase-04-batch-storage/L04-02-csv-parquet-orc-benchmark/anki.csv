@@ -1,0 +1,7 @@
+l0402a01	DE::Phase04::Storage	discrimination	Row-based vs columnar	Row: вся row contiguous (CSV/Avro). Columnar: каждая col contiguous (Parquet/ORC). Columnar → column pruning + compression.	parquet;columnar
+l0402a02	DE::Phase04::Storage	recall	Зачем Parquet stale в DE	Schema embedded, splittable, columnar, predicate pushdown, wide ecosystem (Spark/DuckDB/Athena/Polars).	parquet;analytics
+l0402a03	DE::Phase04::Storage	application	Predicate pushdown в Parquet	Row-group statistics (min/max). Engine пропускает group если filter не matching. Работает если данные sorted/partitioned по filter col.	predicate-pushdown;parquet
+l0402a04	DE::Phase04::Storage	discrimination	CSV vs Parquet — когда что	CSV: landing, exchange, human-readable. Parquet: всё analytical (queries, joins, aggregations).	csv;parquet
+l0402a05	DE::Phase04::Storage	recall	Parquet vs ORC	Оба columnar. ORC лучше в Hive (lightweight indexes). Parquet — wide ecosystem в Python. Default — Parquet для новых проектов.	parquet;orc
+l0402a06	DE::Phase04::Storage	application	Compromise для debug-friendly + analytics	Landing JSON/CSV (human-readable), bronze Parquet. Debug сохранён, analytics fast.	architecture;medallion
+l0402a07	DE::Phase04::Storage	failure-mode	1M orders в JSON для analytics	×5-10 size, нет column pruning, parse cost на каждый query. Решение: bronze Parquet, JSON только в landing.	json;antipattern

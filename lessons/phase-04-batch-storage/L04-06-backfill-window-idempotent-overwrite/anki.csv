@@ -1,0 +1,6 @@
+l0406a01	DE::Phase04::Storage	recall	Idempotent overwrite by partition	Re-run = identical result. Только matching партиции переписываются. Соседние не trogают.	idempotency;backfill
+l0406a02	DE::Phase04::Storage	recall	Pyarrow existing_data_behavior	error / overwrite_or_ignore / delete_matching. Для backfill — delete_matching.	pyarrow;backfill
+l0406a03	DE::Phase04::Storage	failure-mode	Spark static overwrite на full bucket	Удаляет ВСЁ под path. 5 лет данных потеряны если нет versioning. Защита: dynamic mode + S3 versioning.	spark;antipattern
+l0406a04	DE::Phase04::Storage	application	Spark dynamic partition overwrite	spark.sql.sources.partitionOverwriteMode=dynamic. Удаляет только партиции в df. Set explicitly.	spark;config
+l0406a05	DE::Phase04::Storage	recall	Backfill runbook секции	Trigger, Steps numbered, Validation, Rollback. Plus block downstream pre-backfill, resume after.	runbook;backfill
+l0406a06	DE::Phase04::Storage	application	Validation после backfill	Row count, sum aggregates, schema unchanged, downstream tests green, manifest record нового run_id.	validation;backfill

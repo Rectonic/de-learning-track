@@ -1,0 +1,6 @@
+l0403a01	DE::Phase04::Storage	recall	Snappy — характеристики	Ratio ~3×, очень быстрый encode/decode. Default Parquet. Подходит для hot analytics.	snappy;compression
+l0403a02	DE::Phase04::Storage	recall	Zstd-3 — где использовать	Balanced: ratio ~4×, медленнее encode чем snappy, decode сравнимо. Default Spark 3.2+. Bronze/silver в S3.	zstd;compression
+l0403a03	DE::Phase04::Storage	recall	Zstd-9 — где	Archive (cold zone). Ratio ~5×, write CPU дороже. Read CPU low.	zstd;archive
+l0403a04	DE::Phase04::Storage	failure-mode	Gzip для analytics — почему нет	Read CPU выше snappy/zstd, ratio ≈ zstd. Не даёт преимуществ. Только legacy compatibility.	gzip;antipattern
+l0403a05	DE::Phase04::Storage	discrimination	Compression — main trade-off	CPU vs IO. S3 reads дороги → жми сильнее. Local fast SSD + small data → жми меньше.	tradeoff;compression
+l0403a06	DE::Phase04::Storage	application	50TB snappy → -30% cost	Re-write to zstd-9. Ratio 3× → 5×. ~40% saving. One-time backfill. Document в ADR.	cost;migration

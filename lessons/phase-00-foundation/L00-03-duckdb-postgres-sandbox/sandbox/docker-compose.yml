@@ -1,0 +1,22 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: retail360-pg-l00-03
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-retail360}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-retail360}
+      POSTGRES_DB: ${POSTGRES_DB:-retail360}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata-l00-03:/var/lib/postgresql/data
+      - ./sql:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-retail360} -d ${POSTGRES_DB:-retail360}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  pgdata-l00-03:
+    name: pgdata-l00-03

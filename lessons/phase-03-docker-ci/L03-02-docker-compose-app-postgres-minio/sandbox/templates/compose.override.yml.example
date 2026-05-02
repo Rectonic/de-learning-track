@@ -1,0 +1,12 @@
+# Local-only overrides. Скопируй в compose.override.yml и добавь в .gitignore.
+
+services:
+  postgres:
+    ports:
+      - "5433:5432"  # если 5432 занят локально
+
+  app:
+    volumes:
+      - ../../src:/app/src:ro  # mount source для dev hot-reload (если нужно)
+    environment:
+      RETAIL360_LOG_LEVEL: DEBUG

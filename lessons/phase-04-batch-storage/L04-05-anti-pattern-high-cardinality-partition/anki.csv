@@ -1,0 +1,6 @@
+l0405a01	DE::Phase04::Storage	failure-mode	Small files problem	1M tiny files = 1M S3 API calls + min listings. HDFS NameNode OOM. Query latency dominated by metadata.	small-files;antipattern
+l0405a02	DE::Phase04::Storage	recall	Cardinality budget	30–3650 partitions. Date по дням 1–10 лет. Больше = small files. Меньше = слабый pruning.	partitioning;cardinality
+l0405a03	DE::Phase04::Storage	application	Lookup by customer без partition	Partition by date + sort by customer_id внутри. Parquet row-group stats дают pruning.	sort;parquet
+l0405a04	DE::Phase04::Storage	recall	Bucketing — что	Iceberg/Spark: bucket(N, col) → fixed N hash buckets. Filter pushdown без cardinality blow-up.	bucketing;iceberg
+l0405a05	DE::Phase04::Storage	application	Уже партиционировано badly — как чинить	Re-write: partition by date, sort by old key внутри. Iceberg REWRITE TABLE. One-time migration с ADR.	migration;rewrite
+l0405a06	DE::Phase04::Storage	failure-mode	Симптомы high-cardinality partition	Slow listing, Spark slow на startup (метадата), NameNode OOM, query bottleneck — metadata overhead.	debugging;partitioning

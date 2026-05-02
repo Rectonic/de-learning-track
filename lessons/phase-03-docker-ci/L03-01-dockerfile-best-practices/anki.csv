@@ -1,0 +1,7 @@
+l0301a01	DE::Phase03::Docker	recall	Multi-stage build — что даёт	Builder с gcc+headers, runtime slim только с installed packages. Image: 1GB → 100-150MB. CI быстрее за счёт меньшего pull.	docker;multi-stage
+l0301a02	DE::Phase03::Docker	application	Порядок: pyproject.toml vs src/	pyproject первое (редко меняется → cached layer), src/ последнее (меняется на commit, не invalidate-ит pip install).	docker;layer-cache
+l0301a03	DE::Phase03::Docker	failure-mode	Запуск от root — что плохо	Уязвимость в зависимости → execute code от root → проще container escape. `RUN useradd appuser; USER appuser`.	docker;security
+l0301a04	DE::Phase03::Docker	application	.dockerignore минимум	.git, .venv, __pycache__, *.pyc, data/, .env. Без — context жирный, build долгий, можно затащить секреты.	docker;ignore
+l0301a05	DE::Phase03::Docker	failure-mode	`FROM python:3.12-slim` — pin?	Тег «уезжает» с минорной версии → разные billy результаты. Production: `3.12.5-slim-bookworm` или sha digest.	docker;pinning
+l0301a06	DE::Phase03::Docker	recall	`pip install --no-cache-dir`	Без флага wheel cache (~100MB) остаётся в layer. Runtime не нужен → лишний размер. Всегда добавляй флаг в Dockerfile.	docker;pip
+l0301a07	DE::Phase03::Docker	discrimination	Один process per container	Web/worker/cron — отдельные images. Logs чисты, scaling независимый, restart не задевает других. Композиция через compose.	docker;single-process

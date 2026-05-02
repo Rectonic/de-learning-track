@@ -1,0 +1,6 @@
+l0303a01	DE::Phase03::Docker	discrimination	Named volume vs bind mount	Named — production data (Postgres, MinIO). Bind — dev (mount src/). На macOS/WSL bind = I/O penalty.	docker;volumes
+l0303a02	DE::Phase03::Docker	recall	Writable layer — что	Тонкий слой поверх image, куда пишет process. Теряется при docker rm. State в volumes.	docker;layers
+l0303a03	DE::Phase03::Docker	application	tmpfs — когда	Mount в RAM: секреты в runtime, CI sandbox. Не остаётся на диске.	docker;tmpfs
+l0303a04	DE::Phase03::Docker	discrimination	Bridge vs host network	Bridge (default): isolated, явный port forwarding. Host: shared host stack, теряет isolation. Не используй без причин.	docker;network
+l0303a05	DE::Phase03::Docker	recall	ADR — что это	Architectural Decision Record. Короткий MD с context/decision/consequences. Хранится в docs/adr/.	adr;decisions
+l0303a06	DE::Phase03::Docker	failure-mode	`docker volume prune` — опасность	Удаляет все unused volumes. Если есть dev volume не attached сейчас — потеряешь данные. Use carefully.	docker;cleanup

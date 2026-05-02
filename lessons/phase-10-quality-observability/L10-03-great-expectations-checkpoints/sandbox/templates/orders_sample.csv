@@ -1,0 +1,6 @@
+order_id,user_id,country,amount,ts,email
+ord-00001,usr-001,US,49.99,1714298400000,a@example.com
+ord-00002,usr-002,CA,129.50,1714298500000,b@example.com
+ord-00003,usr-003,UK,299.00,1714298600000,c@example.com
+ord-00004,usr-004,DE,15.75,1714298700000,d@example.com
+ord-00005,usr-005,FR,89.20,1714298800000,e@example.com

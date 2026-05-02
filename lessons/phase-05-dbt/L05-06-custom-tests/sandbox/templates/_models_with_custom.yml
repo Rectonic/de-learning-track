@@ -1,0 +1,18 @@
+version: 2
+
+models:
+  - name: fct_orders
+    columns:
+      - name: order_date
+        tests:
+          - not_null
+          - no_future_dates
+      - name: paid_at
+        tests:
+          - no_future_dates:
+              severity: warn
+      - name: amount_usd
+        tests:
+          - dbt_utils.expression_is_true:
+              expression: ">= 0"
+              severity: error

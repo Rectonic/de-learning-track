@@ -1,0 +1,6 @@
+L00-04-01	DE::Phase00::Tooling	recall	Что такое .PHONY в Makefile?	Декларация, что target — не файл. Без неё make пропустит команды, если случайно появится файл с именем target.	make;phony
+L00-04-02	DE::Phase00::Tooling	recall	Канонический набор make-targets в DE-проекте?	up, down, clean, seed, run, test, lint, fmt, help. Один интерфейс для всех проектов курса = ноль когнитивной нагрузки.	make;convention
+L00-04-03	DE::Phase00::Tooling	application	Как сделать self-documenting make help?	Добавить ко всем target комментарии с двойной решёткой `## описание`, создать target help с grep+awk по $(MAKEFILE_LIST), который парсит сам файл.	make;help
+L00-04-04	DE::Phase00::Tooling	failure-mode	Самая частая ошибка новичка в Makefile?	Отступ пробелами вместо таба → `*** missing separator. Stop.` Решение: редактор должен показывать whitespace, отступ всегда tab.	make;pitfall
+L00-04-05	DE::Phase00::Tooling	discrimination	Make vs Just — когда что?	Make — индустриальный стандарт DE, ставится везде. Just — удобнее (без tab-боли, нативные параметры), но требует установки. Open-source/work репо → make. Pet → just допустимо.	make;just
+L00-04-06	DE::Phase00::Tooling	failure-mode	Что значит идемпотентность make-target?	Повторный вызов не ломает результат. up дважды — оба ок. seed дважды — данные не дублируются. Цена неидемпотентности: пайплайн падает на retry в CI.	idempotency

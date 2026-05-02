@@ -1,0 +1,7 @@
+L01-01-01	DE::Phase01::SQL	recall	Что такое CTE?	Common Table Expression — именованный подзапрос через WITH name AS (...). Декомпозирует SELECT на ступени-pipeline.	cte;sql
+L01-01-02	DE::Phase01::SQL	application	Правило именования CTE?	Существительное с грейном: orders_2026q1, top_skus_per_store. Не tmp1/step2/t.	cte;naming
+L01-01-03	DE::Phase01::SQL	recall	Optimization fence для CTE?	Postgres материализует CTE до использования, предикаты не пушит внутрь. До v12 всегда; v12+ только при MATERIALIZED или повторном использовании.	cte;postgres;optimizer
+L01-01-04	DE::Phase01::SQL	failure-mode	CTE используется дважды — что может пойти не так?	Postgres может дважды материализовать. Решение: NOT MATERIALIZED хинт, или temp table, или объединение запросов.	cte;perf
+L01-01-05	DE::Phase01::SQL	discrimination	CTE vs view?	CTE — внутри одного запроса. View — глобальный объект схемы для переиспользования между запросами. View требует миграций; CTE контекстный.	cte;view
+L01-01-06	DE::Phase01::SQL	application	Почему финальный SELECT после CTE-цепочки должен быть тонким?	Тонкий финал = вся логика в CTE = каждый шаг тестируется через SELECT * FROM cte_name LIMIT 10. Бизнес-логика в финале не тестируется.	cte;testability
+L01-01-07	DE::Phase01::SQL	failure-mode	Когда CTE — анти-паттерн?	1) Используется 3+ раз — лучше temp table. 2) Длинная цепочка GROUP BY-CTE медленнее одного window. 3) CTE «для красоты» без декомпозиции смысла — шум.	cte;antipattern

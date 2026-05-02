@@ -1,0 +1,6 @@
+l0602a01	DE::Phase06::TaskFlow	recall	@task декоратор	Превращает Python-функцию в task. Return → XCom. Аргументы → XCom pull. Зависимости выводятся из вызовов: b(a()) = a >> b.	airflow;taskflow
+l0602a02	DE::Phase06::TaskFlow	failure-mode	XCom граница	~48KB лимит JSON в metadata DB. Кладём идентификаторы (path, count, status). DataFrame и большие данные — в S3, в XCom только путь.	airflow;xcom
+l0602a03	DE::Phase06::TaskFlow	application	.expand() паттерн	Dynamic Task Mapping: запуск task N раз параллельно по элементам списка. Для часовых партиций, per-shard. Лимит core.max_map_length (1024).	airflow;mapping
+l0602a04	DE::Phase06::TaskFlow	failure-mode	DataFrame в XCom	OperationalError: too long for bytea. XCom хранит в metadata DB. Решение: parquet в storage, return путь. Custom XCom backend (S3) для prod.	airflow;xcom
+l0602a05	DE::Phase06::TaskFlow	discrimination	@task vs classic Operator	@task: pure Python, передача данных. Classic: готовые Operators (Bash CLI, SQL, Sensor, K8s). Не переписывай готовое ради единообразия.	airflow;design
+l0602a06	DE::Phase06::TaskFlow	recall	Граф из вызовов	task_b(task_a()) = a >> b. Несколько upstream: task_c(task_a(), task_b()) = [a, b] >> c. Никаких явных >> не нужно.	airflow;dependencies

@@ -1,0 +1,17 @@
+# Скопируй в свой pyproject.toml
+
+[tool.pytest.ini_options]
+markers = [
+    "slow: tests >100ms",
+    "integration: requires docker compose up",
+]
+addopts = "-m 'not slow and not integration' -v --strict-markers"
+testpaths = ["tests"]
+
+[tool.coverage.run]
+branch = true
+source = ["src/retail360"]
+
+[tool.coverage.report]
+fail_under = 70
+show_missing = true

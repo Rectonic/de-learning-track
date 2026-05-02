@@ -1,0 +1,7 @@
+l0703a01	DE::Phase07::Joins	recall	BroadcastHashJoin	Маленькая таблица < 10MB threshold или broadcast() hint. Копируется на все executors. JOIN без shuffle. Очень быстро. Default для small × large.	spark;join
+l0703a02	DE::Phase07::Joins	recall	SortMergeJoin	Shuffle обеих по hash(key) → sort partition → merge. Default для large × large. Дорого, но универсально. Spill на disk возможен.	spark;join
+l0703a03	DE::Phase07::Joins	recall	ShuffleHashJoin	Shuffle обоих + hash table одной стороны в memory. Быстрее SMJ если build влезает. Реже automatic, hint shuffle_hash. AQE может conver SMJ→SHJ.	spark;join
+l0703a04	DE::Phase07::Joins	application	AQE 3.2+ дефолты	Включен. Делает: convert SMJ→BHJ при runtime size, coalesce small partitions, skew join split. Не выключай без причины.	spark;aqe
+l0703a05	DE::Phase07::Joins	discrimination	hint vs threshold	Hint broadcast(df): per-query, явно. Threshold глобальный — может affectить другие queries неожиданно. В коде — hint.	spark;hint
+l0703a06	DE::Phase07::Joins	failure-mode	Force broadcast OOM	Broadcasted таблица копируется в memory КАЖДОГО executor'а. 2GB × N executors. Если executor memory мало → OOM. Fix: фильтр перед join, увеличить memory, SMJ.	spark;oom
+l0703a07	DE::Phase07::Joins	failure-mode	BroadcastNestedLoopJoin тревога	Cross join или non-equi (>=, BETWEEN, LIKE). O(N*M). Часто баг — забыли equality в ON. Проверить должен ли быть equi-join.	spark;antipattern

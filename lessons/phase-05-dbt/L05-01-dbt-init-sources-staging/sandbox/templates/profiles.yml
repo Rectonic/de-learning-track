@@ -1,0 +1,13 @@
+retail360:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: ./retail360.duckdb
+      schema: dev
+      threads: 4
+    prod:
+      type: duckdb
+      path: "{{ env_var('DBT_DUCKDB_PATH', './retail360_prod.duckdb') }}"
+      schema: prod
+      threads: 4

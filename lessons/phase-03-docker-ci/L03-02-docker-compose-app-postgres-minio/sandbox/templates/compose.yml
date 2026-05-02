@@ -1,0 +1,62 @@
+name: retail360
+
+services:
+  postgres:
+    image: postgres:16.3-alpine
+    environment:
+      POSTGRES_USER: retail360
+      POSTGRES_PASSWORD: retail360
+      POSTGRES_DB: retail360
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "retail360", "-d", "retail360"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  minio:
+    image: minio/minio:RELEASE.2024-09-13T20-26-02Z
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: minio
+      MINIO_ROOT_PASSWORD: minio12345
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - minio_data:/data
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  app:
+    build:
+      context: ../..
+      dockerfile: Dockerfile
+    image: retail360:dev
+    environment:
+      RETAIL360_PG_URL: postgresql://retail360:retail360@postgres:5432/retail360
+      RETAIL360_S3_ENDPOINT: http://minio:9000
+      RETAIL360_S3_ACCESS_KEY: minio
+      RETAIL360_S3_SECRET_KEY: minio12345
+    depends_on:
+      postgres:
+        condition: service_healthy
+      minio:
+        condition: service_healthy
+    command: ["--help"]
+
+volumes:
+  postgres_data:
+  minio_data:
+
+networks:
+  default:
+    name: retail360_default

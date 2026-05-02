@@ -1,0 +1,8 @@
+L01-05-01	DE::Phase01::Modeling	recall	Что такое grain fact-таблицы?	Декларация, что значит одна строка: «one row per order line per day». Без неё неизбежен double-count.	kimball;grain
+L01-05-02	DE::Phase01::Modeling	discrimination	Fact vs dimension?	Fact = событие/измерение (что, сколько, когда). Dimension = контекст (кто, где, какой продукт). Star schema: fact в центре, dim вокруг через FK.	kimball;star
+L01-05-03	DE::Phase01::Modeling	recall	Зачем surrogate key в dim?	Поддержка SCD type 2: один natural ID имеет N версий, fact ссылается на surrogate, соответствующий версии на момент события.	kimball;sk;scd
+L01-05-04	DE::Phase01::Modeling	recall	Типы SCD?	Type 0 — никогда не меняем. Type 1 — перезапись (теряем историю). Type 2 — версии с valid_from/to + is_current (стандарт DE). Type 3 — old+new колонки. Type 6 — гибрид.	kimball;scd
+L01-05-05	DE::Phase01::Modeling	application	Зачем dim_date?	Чтобы pre-computed year/quarter/iso_week/is_weekend/is_holiday были готовы. Без него каждый запрос дублирует логику расчёта.	kimball;date
+L01-05-06	DE::Phase01::Modeling	discrimination	Star vs OBT — когда что?	Star — меняющиеся dim, переиспользуемые метрики. OBT — read-only OLAP (Snowflake/DuckDB), фиксированный dashboard, выигрыш на joins.	kimball;obt
+L01-05-07	DE::Phase01::Modeling	failure-mode	3 команды считают разный revenue — главные причины?	Разный grain (placed/shipped/delivered), разное включение (с/без возвратов), timezone, разные фильтры. Лечится metric catalog с явными формулами.	kimball;metrics
+L01-05-08	DE::Phase01::Modeling	application	Каноничная декларация grain?	«One row per [сущность] per [время] per [группировка]». Например: «one row per order line per day per store».	kimball;grain

@@ -1,0 +1,6 @@
+l0709a01	DE::Phase07::Delta	recall	Delta log structure	_delta_log/000000.json + 000001.json + ... (per-commit diffs). Каждые 10 commits checkpoint в Parquet (snapshot). Reader: last checkpoint + subsequent JSON.	delta;metadata
+l0709a02	DE::Phase07::Delta	application	OPTIMIZE ZORDER	Compaction + пересортировка по колонкам для multi-column locality. Min/max-stats files совпадают с filter columns → pruning эффективнее на range queries.	delta;optimize
+l0709a03	DE::Phase07::Delta	application	Change Data Feed	enableChangeDataFeed=true → table_changes(table, v_from, v_to). _change_type: insert/update_preimage/update_postimage/delete. Streaming downstream читает diffs.	delta;cdc
+l0709a04	DE::Phase07::Delta	failure-mode	VACUUM RETAIN	Минимум 168 HOURS защищает long-running queries и time travel. Удалишь раньше — сломаешь читателей и time-travel snapshots.	delta;vacuum
+l0709a05	DE::Phase07::Delta	discrimination	Iceberg vs Delta catalog	Iceberg: REST/Glue/Hive/Hadoop catalog обязателен. Delta: path-based из коробки + Unity Catalog (Databricks). Multi-engine читают metadata по-разному.	iceberg;delta
+l0709a06	DE::Phase07::Delta	application	Когда Delta vs Iceberg	Delta если Databricks или Spark-only стек, mature CDF. Iceberg если multi-engine (Athena/Trino/DuckDB) или AWS Glue Catalog native.	iceberg;delta;tradeoffs

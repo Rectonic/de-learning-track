@@ -1,0 +1,6 @@
+l0208a01	DE::Phase02::Python	discrimination	typer vs argparse vs click	argparse — stdlib, многословный. click — декораторы, проверен. typer — type-hint driven (поверх click). Default для DE: typer.	cli;typer
+l0208a02	DE::Phase02::Python	recall	CLI = публичный API	Каждый --flag это commitment перед cron/DAG/CI. Убрать = breaking. Думай про флаги как про API, документируй.	cli;contract
+l0208a03	DE::Phase02::Python	recall	Exit codes	0 success, 1 generic fail, 2 usage (typer сам), >=3 domain-specific. `raise typer.Exit(code=5)` — корректно.	cli;exit-codes
+l0208a04	DE::Phase02::Python	application	--dry-run pattern	Для destructive команд: логируй что было бы сделано, не делай. Спасает на 3 ночи когда непонятно что cron сейчас сотворит.	cli;dry-run
+l0208a05	DE::Phase02::Python	application	CliRunner	Helper из click/typer для тестов: `runner.invoke(app, [...])` → Result(exit_code, stdout, exception). Без subprocess.	cli;testing
+l0208a06	DE::Phase02::Python	application	-v/--verbose количество	`verbose: int = typer.Option(0, "-v", count=True)` → 0=WARN, 1=INFO, 2=DEBUG. Set log level в callback.	cli;logging

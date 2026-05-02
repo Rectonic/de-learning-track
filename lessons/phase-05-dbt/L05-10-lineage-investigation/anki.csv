@@ -1,0 +1,6 @@
+l0510a01	DE::Phase05::Lineage	recall	Селекторы +m / m+ / +m+	+m: модель + ancestors. m+: модель + descendants. +m+: вверх и вниз. @m: +m+ плюс ancestors descendants.	dbt;selectors
+l0510a02	DE::Phase05::Lineage	application	state:modified+ когда	Slim CI: пересборка изменённых моделей + downstream через сравнение с baseline manifest.json. См. L05-09.	dbt;ci
+l0510a03	DE::Phase05::Lineage	recall	dbt docs артефакты	manifest.json (структура: модели, refs, тесты, code) + catalog.json (runtime: типы колонок, row counts). dbt docs serve рендерит сайт.	dbt;docs
+l0510a04	DE::Phase05::Lineage	application	Алгоритм lineage investigation	1) симптом. 2) верхняя модель. 3) DAG обход вниз. 4) column trace в каждом узле. 5) точка обрыва. 6) classify (source/staging/mart/seed). 7) build +model.	dbt;debugging
+l0510a05	DE::Phase05::Lineage	failure-mode	NULL-rate линейно, git чист	Upstream data drift — новые значения не покрыты seed/маппингом. Fix: accepted_values warn + left join + coalesce 'Unknown' + эскалация upstream.	dbt;drift
+l0510a06	DE::Phase05::Lineage	discrimination	Лечить код vs данные vs контракт	Код: rename/cast потерял колонку — fix model. Данные: bad batch — backfill. Контракт: новые источниковые значения — accepted_values warn + upstream policy.	dbt;triage

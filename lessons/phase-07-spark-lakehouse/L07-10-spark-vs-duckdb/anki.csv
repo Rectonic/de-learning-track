@@ -1,0 +1,5 @@
+l0710a01	DE::Phase07::Engines	recall	Spark vs DuckDB rule	<100GB + single-machine + read-heavy → DuckDB. >1TB OR streaming OR concurrent writers → Spark. Между — benchmark обоих.	duckdb;spark
+l0710a02	DE::Phase07::Engines	failure-mode	Spark на small data	JVM startup, shuffle overhead, Catalyst planning доминируют над work на <1GB. DuckDB in-process старт <100ms. Carga cult "Spark всегда" → дорого и медленно.	spark;antipattern
+l0710a03	DE::Phase07::Engines	application	DuckDB use cases	Local analytics Parquet <100GB, dbt-duckdb в CI, notebook EDA, Athena-локально (read из S3/MinIO с partition pruning + predicate pushdown).	duckdb
+l0710a04	DE::Phase07::Engines	application	Spark незаменим	Distributed > 1 машина, Structured Streaming, concurrent writers Iceberg/Delta MERGE, cluster ML (MLlib). Любой scale-out requirement.	spark
+l0710a05	DE::Phase07::Engines	application	Honest benchmark	Wall time (incl startup), peak RAM, cost (compute × instance). Same input + same query. 3+ runs + median. Документировать в benchmarks/.	benchmarks

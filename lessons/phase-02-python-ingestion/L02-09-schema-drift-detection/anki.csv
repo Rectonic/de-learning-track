@@ -1,0 +1,7 @@
+l0209a01	DE::Phase02::Python	recall	Schema drift — что это	Изменение структуры/типов источника без явного контракта. Без detection валит downstream или пишет неправильные данные молча.	schema-drift;contract
+l0209a02	DE::Phase02::Python	discrimination	Breaking changes — список	Field removed/renamed, type narrowed, optional→required, format changed. Любое — alert + abort.	schema-drift;breaking
+l0209a03	DE::Phase02::Python	discrimination	Non-breaking changes — список	Added optional, type widened (int32→int64), required→optional. WARN/INFO, не abort.	schema-drift;non-breaking
+l0209a04	DE::Phase02::Python	application	Где хранить expected schema	В git как `schemas/orders.v3.json`. PR с изменением = communication event. Не в DB, не в memory.	schema-drift;storage
+l0209a05	DE::Phase02::Python	application	Reaction на breaking change	Abort run, quarantine batch в `bronze/_drift/<run_id>/`, alert P1, ждать PR на новую версию схемы.	schema-drift;reaction
+l0209a06	DE::Phase02::Python	failure-mode	Auto-merge non-breaking — почему плохо	Любое изменение — сигнал что источник эволюционирует. Без PR-ревью схема дрейфует молча, changelog теряется.	schema-drift;process
+l0209a07	DE::Phase02::Python	discrimination	Schema drift vs data drift	Schema: структура (колонка/тип). Data: распределение значений (mean shift) при той же схеме. Разные мониторинги.	schema-drift;data-drift

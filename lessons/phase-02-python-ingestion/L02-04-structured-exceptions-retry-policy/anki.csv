@@ -1,0 +1,6 @@
+l0204a01	DE::Phase02::Python	recall	Базовый класс Retail360Error — зачем	`except Retail360Error` ловит только свои, не глотает KeyboardInterrupt/SystemExit/AttributeError. Broad `except Exception` — гасит баги.	exceptions;hierarchy
+l0204a02	DE::Phase02::Python	failure-mode	`raise X("...") from e` — что даёт	Сохраняет traceback оригинала. Без `from e` debugging вслепую: видишь только новую exception, не первопричину.	exceptions;traceback
+l0204a03	DE::Phase02::Python	discrimination	TransientError vs PermanentError — критерий	Transient: retry того же запроса может помочь (5xx, network blip, lock timeout). Permanent: не помогает (4xx, schema mismatch, missing config).	retry;classification
+l0204a04	DE::Phase02::Python	failure-mode	`retry_if_exception_type(Exception)` — что плохо	Ретраит баги в коде (KeyError, AttributeError) вместо мгновенного падения. Узкий список: `(TransientError,)` или конкретные.	tenacity;retry
+l0204a05	DE::Phase02::Python	application	ConfigError — где raise	В начале (Settings.from_env). Fail fast: pipeline валится при старте, а не через 30 минут на 1000-й строке.	config;fail-fast
+l0204a06	DE::Phase02::Python	recall	Что такое RetryError в tenacity	Wrapper вокруг финальной exception после исчерпания retry budget. Сигнал: либо API долго лежит, либо ретраишь не то.	tenacity;retry-error

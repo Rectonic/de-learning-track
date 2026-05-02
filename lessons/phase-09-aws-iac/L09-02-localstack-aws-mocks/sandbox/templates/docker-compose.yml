@@ -1,0 +1,23 @@
+services:
+  localstack:
+    image: localstack/localstack:3.4
+    container_name: retail360-localstack
+    ports:
+      - "4566:4566"
+    environment:
+      - SERVICES=s3,glue,athena,sqs,sns,iam,sts,lambda,dynamodb
+      - DEBUG=0
+      - PERSISTENCE=1
+      - DOCKER_HOST=unix:///var/run/docker.sock
+      - LAMBDA_EXECUTOR=docker-reuse
+    volumes:
+      - localstack-data:/var/lib/localstack
+      - /var/run/docker.sock:/var/run/docker.sock
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:4566/_localstack/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  localstack-data:

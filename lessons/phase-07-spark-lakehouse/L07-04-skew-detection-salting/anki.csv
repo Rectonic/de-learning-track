@@ -1,0 +1,7 @@
+l0704a01	DE::Phase07::Skew	failure-mode	Симптомы skew в UI	Stage stuck 199/200. Max task duration >> median (10x+). Max shuffle read >> median. Один executor 95% CPU, остальные idle. Eventually OOM/timeout.	spark;skew
+l0704a02	DE::Phase07::Skew	recall	Причины skew	NULL keys, 'unknown'/'default' values, power-law (top 1% = 80% events), wrong partition key (status='paid' 95% rows).	spark;skew
+l0704a03	DE::Phase07::Skew	application	AQE skew handling	spark.sql.adaptive.skewJoin.enabled=true. Detect skew runtime → split skewed partition на N → replicate other side. Spark 3.0+ первое решение.	spark;aqe
+l0704a04	DE::Phase07::Skew	application	Salting идея	Hot key → key_0...key_N подключей. Skewed side получает random salt. Other replicate'ится N раз с каждым salt. Load balanced, dim×N.	spark;salting
+l0704a05	DE::Phase07::Skew	failure-mode	AQE не помогает	1) skewedPartitionFactor снизить (5→3). 2) Threshold снизить (256MB→64MB). 3) AQE только при shuffle, для broadcast не помогает. 4) Проверить SQL tab.	spark;aqe
+l0704a06	DE::Phase07::Skew	discrimination	NULL keys решение	Filter перед join (fact.filter(key.isNotNull()).join). Если NULL business-смысл — отдельный path. Salting NULL — overkill.	spark;skew
+l0704a07	DE::Phase07::Skew	application	Hot key power-law	Top-K hot keys → broadcast small dim для них (отдельный branch). Остальное — обычный join. Union в конце. Best для extreme skew.	spark;skew

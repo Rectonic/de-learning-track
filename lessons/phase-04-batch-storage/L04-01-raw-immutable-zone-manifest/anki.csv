@@ -1,0 +1,7 @@
+l0401a01	DE::Phase04::Storage	recall	Raw zone — главный принцип	Immutable, append-only, single source of truth. Bronze/silver/gold derived. Bug чинится re-derive, не overwrite raw.	raw-zone;medallion
+l0401a02	DE::Phase04::Storage	recall	Layout raw zone	raw/source=X/dataset=Y/ingested_date=YYYY-MM-DD/run_id=ZZZ/part-NNN.parquet + _MANIFEST.json. Hive-style keys.	layout;hive
+l0401a03	DE::Phase04::Storage	application	Manifest — что внутри	run_id, source, dataset, ingested_at, logical_window, row_count, byte_count, files[]+sha256, schema_version, tool_version, status.	manifest;schema
+l0401a04	DE::Phase04::Storage	failure-mode	Bug в raw run — что делать	Не трогать raw. Старый run остаётся как audit. Чинить bronze stage (cast/transform). Документировать bad run_id в post-mortem.	debugging;immutability
+l0401a05	DE::Phase04::Storage	discrimination	Mutable raw vs immutable	Mutable: overwrite при error → potential data loss, нет audit. Immutable: новый run_id, старый archive, full traceability.	immutability;raw
+l0401a06	DE::Phase04::Storage	application	Manifest пишется когда	Last, после всех part-files. Его наличие = «run committed». Downstream проверяет manifest перед чтением.	atomic;commit
+l0401a07	DE::Phase04::Storage	recall	Hive-style partitioning что даёт	DuckDB/Athena/Spark парсят key=value как column → filter pushdown. Дата в пути, не нужно явно loader-у передавать.	partitioning;hive

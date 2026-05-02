@@ -1,0 +1,58 @@
+# Marquez local stack — API + Web UI + Postgres
+# Usage: docker compose -f marquez-compose.yml up -d
+# UI:  http://localhost:3000
+# API: http://localhost:5000/api/v1/namespaces
+
+services:
+  marquez-db:
+    image: postgres:14
+    container_name: marquez-db
+    environment:
+      POSTGRES_USER: marquez
+      POSTGRES_PASSWORD: marquez
+      POSTGRES_DB: marquez
+    volumes:
+      - marquez-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "marquez"]
+      interval: 5s
+      retries: 10
+    networks: [marquez]
+
+  marquez-api:
+    image: marquezproject/marquez:0.46.0
+    container_name: marquez-api
+    depends_on:
+      marquez-db:
+        condition: service_healthy
+    environment:
+      MARQUEZ_PORT: 5000
+      MARQUEZ_ADMIN_PORT: 5001
+      POSTGRES_HOST: marquez-db
+      POSTGRES_PORT: 5432
+      POSTGRES_DB: marquez
+      POSTGRES_USER: marquez
+      POSTGRES_PASSWORD: marquez
+    ports:
+      - "5000:5000"
+      - "5001:5001"
+    networks: [marquez]
+
+  marquez-web:
+    image: marquezproject/marquez-web:0.46.0
+    container_name: marquez-web
+    depends_on: [marquez-api]
+    environment:
+      MARQUEZ_HOST: marquez-api
+      MARQUEZ_PORT: 5000
+      WEB_PORT: 3000
+    ports:
+      - "3000:3000"
+    networks: [marquez]
+
+networks:
+  marquez:
+    name: marquez
+
+volumes:
+  marquez-db-data:

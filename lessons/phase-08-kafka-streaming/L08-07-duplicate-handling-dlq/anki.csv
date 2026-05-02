@@ -1,0 +1,6 @@
+l0807a01	DE::Phase08::Dedup	application	Dedup priority	1) Idempotent sink (Iceberg/Delta MERGE, Postgres ON CONFLICT). 2) dropDuplicates(keys, watermark). 3) External dedup. Always try (1) first.	streaming;dedup
+l0807a02	DE::Phase08::Dedup	failure-mode	dropDuplicates без watermark	State seen IDs растёт forever → OOM. Watermark обязателен. Окно >= ожидаемого reorder/duplicate window.	streaming;state
+l0807a03	DE::Phase08::Dedup	application	DLQ contents	Original message + error + timestamp + processing job ID. Main pipeline не блокируется. Periodic review → fix root cause → optionally replay из DLQ.	streaming;dlq
+l0807a04	DE::Phase08::Dedup	discrimination	Дубль/replay/reprocess	Дубль = >1 раз получен (bug). Replay = намеренный re-read (new consumer/backfill). Reprocess = pipeline пересчёт (bug fix/schema). Разные решения.	streaming;semantics
+l0807a05	DE::Phase08::Dedup	failure-mode	Idempotent producer scope	Гарантирует dedup только session+partition. После crash + restart — duplicates возможны. Не помогает против replay/reprocess. Sink-side idempotency нужен в дополнение.	kafka;idempotence
+l0807a06	DE::Phase08::Dedup	application	Postgres + duplicates	INSERT ON CONFLICT (id) DO UPDATE/NOTHING. Stateless для Spark, без memory pressure. Лучший pattern для idempotent JDBC sinks.	streaming;jdbc

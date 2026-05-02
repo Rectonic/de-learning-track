@@ -1,0 +1,8 @@
+L01-02-01	DE::Phase01::SQL	recall	row_number vs rank vs dense_rank — поведение при ties (значения 100,90,90,80)?	row_number: 1,2,3,4 (uniqueness). rank: 1,2,2,4 (gap). dense_rank: 1,2,2,3 (no gap).	window;ranking
+L01-02-02	DE::Phase01::SQL	application	Топ-10 клиентов в каждой стране — какая функция?	row_number() OVER (PARTITION BY country ORDER BY revenue DESC), затем WHERE rk <= 10. Если требование «включить всех с одинаковой выручкой» — dense_rank().	window;topn
+L01-02-03	DE::Phase01::SQL	recall	Что такое ntile(10)?	Делит упорядоченные строки на 10 равных групп, возвращает номер группы 1-10. Используется для децилей (топ-10% = ntile=1).	window;ntile
+L01-02-04	DE::Phase01::SQL	discrimination	Window function vs GROUP BY?	Window не коллапсирует строки — возвращает значение на каждой. GROUP BY — коллапсирует группу в одну строку. Если нужен per-row контекст группы — window.	window;groupby
+L01-02-05	DE::Phase01::SQL	failure-mode	row_number без ORDER BY — что произойдёт?	Порядок не определён → произвольные значения, разные между запусками. Всегда явно указывай ORDER BY в OVER.	window;pitfall
+L01-02-06	DE::Phase01::SQL	application	3 части OVER (PARTITION BY ... ORDER BY ...)?	OVER — флаг window. PARTITION BY — группа. ORDER BY — порядок внутри группы (нужен для ranking/lag/lead).	window;syntax
+L01-02-07	DE::Phase01::SQL	failure-mode	Можно ли в WHERE того же SELECT использовать window-alias?	Нет: WHERE выполняется до SELECT. Нужен CTE или subquery, в финале — WHERE rnk <= N.	window;cte
+L01-02-08	DE::Phase01::SQL	application	Дециль клиентов по revenue?	SELECT customer_id, ntile(10) OVER (ORDER BY revenue DESC) AS decile FROM ...; decile=1 — топ-10%.	window;ntile;rfm

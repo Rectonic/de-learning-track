@@ -1,0 +1,7 @@
+l0501a01	DE::Phase05::dbt	recall	Layout sources/staging/marts	sources: declare raw inputs. staging: 1 model per source, renames/casts. marts: business logic + facts/dims.	dbt;layout
+l0501a02	DE::Phase05::dbt	discrimination	ref() vs hard-coded	ref(): DAG-aware, auto run order, schema portable. Hard-coded: no DAG, fragile, --select не работает.	ref;dbt
+l0501a03	DE::Phase05::dbt	recall	source() зачем	Декларирует raw input → freshness checks, lineage до source, разделяет dbt project и bronze ingestion.	source;dbt
+l0501a04	DE::Phase05::dbt	application	Materialization staging vs marts	Staging: view (cheap, current). Marts: table (fast read). Big fact: incremental (L05-03).	materialization;dbt
+l0501a05	DE::Phase05::dbt	recall	profiles.yml — где	Default ~/.dbt/profiles.yml. Вне проекта, может содержать creds. В CI — env vars + render template.	profiles;dbt
+l0501a06	DE::Phase05::dbt	application	dbt_project.yml models block	Default config (materialized/schema/tags) для models в директории. Override в model через config().	dbt-project;config
+l0501a07	DE::Phase05::dbt	failure-mode	Hard-coded table name в model	dbt не строит dependency → fct_orders может run before stg_orders → fail. Всегда ref().	antipattern;dbt

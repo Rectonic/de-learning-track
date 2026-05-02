@@ -1,0 +1,6 @@
+l0306a01	DE::Phase03::CI	discrimination	Pre-commit framework vs git hook руками	Pre-commit: YAML конфиг, isolated env per hook, pinned versions, shared между разработчиками. Руками — расходится, не масштабируется.	pre-commit;git
+l0306a02	DE::Phase03::CI	application	CI fallback `pre-commit/action`	Если разработчик забыл `pre-commit install` — CI ловит, PR красный. Безопасно, не зависит от local setup.	pre-commit;ci
+l0306a03	DE::Phase03::CI	failure-mode	Hook auto-fix остановил commit — что	Auto-fix изменил файлы но не stage-нул. `git add <changed>` → `git commit` снова. Не используй --no-verify.	pre-commit;workflow
+l0306a04	DE::Phase03::CI	recall	`pre-commit autoupdate`	Обновляет `rev:` для каждого hook до latest. Запускай раз в месяц, commit как отдельный change.	pre-commit;updates
+l0306a05	DE::Phase03::CI	discrimination	ruff vs ruff-format	ruff: linter (unused imports, sorting). ruff-format: formatter. Оба из одного binary, в pre-commit идут парой.	ruff;tooling
+l0306a06	DE::Phase03::CI	recall	sqlfluff — что и для чего	Linter+formatter для SQL. Поддерживает Postgres/Snowflake/BigQuery dialects. Аналог ruff для SQL.	sqlfluff;sql

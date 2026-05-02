@@ -1,0 +1,26 @@
+version: 2
+
+sources:
+  - name: retail
+    description: "Retail 360 bronze tables"
+    schema: bronze
+    tables:
+      - name: orders
+        description: "Raw orders ingested from API"
+        columns:
+          - name: order_id
+            description: "Stripe charge ID"
+          - name: customer_id
+          - name: order_date
+          - name: amount_cents
+          - name: status
+          - name: ordered_at
+          - name: paid_at
+
+      - name: customers
+        description: "Customer master from CRM"
+        columns:
+          - name: customer_id
+          - name: email
+          - name: country_code
+          - name: created_at

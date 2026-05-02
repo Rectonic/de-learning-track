@@ -1,0 +1,6 @@
+l0407a01	DE::Phase04::Storage	recall	Parquet schema where	Embedded в footer. Self-describing. Каждый файл несёт schema, reader не нуждается в external registry.	parquet;schema
+l0407a02	DE::Phase04::Storage	discrimination	Safe vs breaking schema changes	Safe: add optional col (null pad), widen type (int32→int64). Breaking: type change (str→int), drop required col, narrow type.	schema-evolution;parquet
+l0407a03	DE::Phase04::Storage	failure-mode	pyarrow default on mismatch	Per-file schema или fail на to_table(). Нужно explicit unify_schemas=True или manual cast.	pyarrow;schema
+l0407a04	DE::Phase04::Storage	application	Spark mergeSchema	spark.read.option("mergeSchema", "true").parquet(). Unifies cols, missing→null, type widen auto.	spark;schema
+l0407a05	DE::Phase04::Storage	application	Vendor добавил col	Bronze: unify_schemas=True (null padding). Silver: coalesce(col, default). Bump schema_version в manifest.	migration;schema
+l0407a06	DE::Phase04::Storage	discrimination	Iceberg vs raw Parquet schema	Iceberg: first-class evolution через field IDs (rename safe). Raw Parquet: only additive + widening.	iceberg;parquet

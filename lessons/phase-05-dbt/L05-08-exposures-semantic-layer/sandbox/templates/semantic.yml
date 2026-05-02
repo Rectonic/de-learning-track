@@ -1,0 +1,46 @@
+version: 2
+
+semantic_models:
+  - name: orders
+    description: "Orders fact for revenue metrics"
+    model: ref('fct_orders')
+    defaults:
+      agg_time_dimension: order_date
+    entities:
+      - name: order
+        type: primary
+        expr: order_id
+      - name: customer
+        type: foreign
+        expr: customer_id
+    dimensions:
+      - name: order_date
+        type: time
+        type_params:
+          time_granularity: day
+      - name: country_code
+        type: categorical
+      - name: status
+        type: categorical
+    measures:
+      - name: revenue_usd
+        agg: sum
+        expr: paid_amount_usd
+        agg_time_dimension: order_date
+      - name: order_count
+        agg: count
+        expr: order_id
+        agg_time_dimension: order_date
+
+metrics:
+  - name: weekly_revenue
+    description: "Total weekly paid revenue USD"
+    type: simple
+    type_params:
+      measure: revenue_usd
+
+  - name: weekly_orders
+    description: "Total weekly orders"
+    type: simple
+    type_params:
+      measure: order_count

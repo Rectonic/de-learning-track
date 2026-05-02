@@ -1,0 +1,6 @@
+l0606a01	DE::Phase06::Cosmos	recall	Что делает Cosmos	Парсит manifest.json и рендерит каждую dbt модель как отдельный Airflow task. Зависимости ref() → Airflow >>. Lineage виден в UI per-model.	cosmos;dbt
+l0606a02	DE::Phase06::Cosmos	discrimination	LoadMode MANIFEST vs DBT_LS	MANIFEST: читает готовый manifest.json — быстро, нужен актуальный. DBT_LS: зовёт dbt ls — медленно, но свежий. Prod=MANIFEST из CI artifact.	cosmos;loadmode
+l0606a03	DE::Phase06::Cosmos	application	ProfileConfig через connection	Cosmos автогенерирует profiles.yml из Airflow Connection. Никаких локальных profiles.yml в prod. Secrets в Connections, не в файле.	cosmos;profile
+l0606a04	DE::Phase06::Cosmos	failure-mode	BashOperator dbt run anti-pattern	Один task = весь dbt: нет видимости, нет per-model retry, нет lineage. Упала одна модель → пересборка всего. Cosmos решает.	cosmos;antipattern
+l0606a05	DE::Phase06::Cosmos	failure-mode	200 моделей slow parsing	DBT_LS зовёт dbt при каждом парсинге → 30s. Fix: DBT_MANIFEST + pre-built artifact. emit_datasets=False. Split на domain-DAG'и.	cosmos;perf
+l0606a06	DE::Phase06::Cosmos	application	Cosmos selectors	RenderConfig: select=['tag:core'], exclude=['tag:experimental']. Те же что dbt CLI. Удобно для разделения DAG'ов по доменам.	cosmos;selectors

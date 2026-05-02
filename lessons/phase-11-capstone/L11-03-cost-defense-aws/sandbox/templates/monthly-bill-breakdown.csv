@@ -1,0 +1,25 @@
+component,subcomponent,type,unit_cost_usd,monthly_volume,monthly_usd,notes
+storage,s3-standard,variable,0.023,25000,575,GB-month raw + silver
+storage,s3-ia,variable,0.0125,5000,63,GB-month gold archive
+storage,s3-get,variable,0.0000004,50000000,20,per request
+storage,s3-put,variable,0.000005,5000000,25,per request
+compute,athena-scan,variable,5,80,400,per TB scanned
+compute,emr-serverless-batch,variable,0.052,1500,78,worker-hour
+compute,emr-serverless-stream,variable,0.052,730,38,worker-hour
+orchestration,mwaa-small,fixed,0.49,730,358,per hour always-on
+messaging,msk-serverless-base,fixed,0.75,730,548,base hour
+messaging,msk-serverless-ingress,variable,0.10,1500,150,per GB ingress
+observability,marquez-vm,fixed,0.0416,730,30,t3.medium hour
+observability,marquez-rds,fixed,0.017,730,12,t3.micro hour
+observability,cw-logs-ingest,variable,0.50,20,10,per GB
+observability,cw-logs-storage,variable,0.03,200,6,per GB-month
+networking,nat-gateway-hour,fixed,0.045,730,33,per hour
+networking,nat-gateway-gb,variable,0.045,200,9,per GB egress
+networking,secrets-manager,fixed,0.40,12,5,per secret
+networking,data-transfer-cross-az,variable,0.01,500,5,per GB
+tools,astronomer-free,free,0,1,0,dev environment
+tools,github-actions,included,0,1,0,public repo or org plan
+TOTAL,,,,,2365,
+BUFFER-30PCT,,,,,710,risk margin
+CAP,,,,,3075,defendable cap
+NFR3-LIMIT,,,,,4000,CFO hard cap

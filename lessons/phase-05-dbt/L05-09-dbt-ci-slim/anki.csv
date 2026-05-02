@@ -1,0 +1,6 @@
+l0509a01	DE::Phase05::dbt	recall	Slim CI идея	Build только models изменённые в PR + downstream. ×10 быстрее, full coverage для changed.	dbt;ci
+l0509a02	DE::Phase05::dbt	application	state:modified+ selector	Modified nodes vs baseline manifest + downstream (+). Без + только сам node.	dbt;selector
+l0509a03	DE::Phase05::dbt	application	--defer что	Использует production versions для unchanged ref'd models. Не build их в PR.	dbt;defer
+l0509a04	DE::Phase05::dbt	recall	--state parameter	Path к baseline manifest.json (от main/prod). dbt compares current vs baseline.	dbt;state
+l0509a05	DE::Phase05::dbt	application	Где prod manifest в CI	Production deploy upload artifact target/manifest.json. PR CI restore через cache/artifact download.	dbt;ci
+l0509a06	DE::Phase05::dbt	failure-mode	Macro change в slim CI	state:modified не auto-include models using macro. dbt 1.7+: state:modified.macros. Use оба selectors.	dbt;macros

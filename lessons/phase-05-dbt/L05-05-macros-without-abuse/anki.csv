@@ -1,0 +1,6 @@
+l0505a01	DE::Phase05::dbt	recall	Когда macro	Identical SQL в 3+ models, cross-DB compat, parameterized generic test. Маленькие reusable fragments.	dbt;macros
+l0505a02	DE::Phase05::dbt	failure-mode	Macro для business логики	Если 200 lines control flow — это не macro, это fragility. Refactor в base model + ref().	dbt;antipattern
+l0505a03	DE::Phase05::dbt	application	Debug macros	dbt compile --select model → cat target/compiled/.../model.sql. Exact expanded SQL.	dbt;debug
+l0505a04	DE::Phase05::dbt	recall	dbt-utils favorites	surrogate_key (hash compound), dateadd (cross-DB), pivot, star (select except), union_relations.	dbt-utils;macros
+l0505a05	DE::Phase05::dbt	application	surrogate_key зачем	Hash compound key → single col. PK для composite-grain models.	dbt-utils;keys
+l0505a06	DE::Phase05::dbt	application	cents_to_dollars macro	{% macro cents_to_dollars(col) %}cast({{ col }} as numeric)/100.0{% endmacro %}. Reuse в multiple models.	macro;example

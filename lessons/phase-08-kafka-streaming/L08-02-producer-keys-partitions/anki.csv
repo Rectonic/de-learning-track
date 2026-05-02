@@ -1,0 +1,6 @@
+l0802a01	DE::Phase08::Producer	recall	Key → partition	hash(key) % num_partitions. Same key → same partition. Без key round-robin (sticky partitioner с 2.4+).	kafka;producer
+l0802a02	DE::Phase08::Producer	recall	Ordering scope	Гарантирован только per-partition. Между partitions нет global ordering. Design feature Kafka. Хочешь ordering per-entity → ключ = entity ID.	kafka;ordering
+l0802a03	DE::Phase08::Producer	application	acks=all	Producer ждёт ack от всех in-sync replicas. Max durability. С min.insync.replicas=2 (RF=3) выживет потеря 1 broker.	kafka;reliability
+l0802a04	DE::Phase08::Producer	application	enable.idempotence	Sequence numbers + producer_id → broker дедуплицирует retries → exactly-once в session+partition. Default true с Kafka 3.0.	kafka;idempotence
+l0802a05	DE::Phase08::Producer	application	linger.ms tradeoff	linger.ms=0 минимальная latency. 5–50ms больше throughput через batching. High-volume → увеличить. Low-latency финансы → 0.	kafka;performance
+l0802a06	DE::Phase08::Producer	failure-mode	Wrong key choice	order_id как ключ для ordering per-user — антипаттерн. order_id уникален → каждый order в свою partition → нет per-user order. Ключ должен быть группирующим атрибутом.	kafka;antipattern

@@ -1,0 +1,92 @@
+# L10-05 — alert routing config (Alertmanager-style).
+# Применимо для Prometheus Alertmanager или собственного router в Airflow callback.
+
+route:
+  # Дефолт — всё в Slack info канал
+  receiver: slack-default
+  group_by: [alertname, severity, dataset]
+  group_wait: 30s         # подождать 30s чтобы собрать burst
+  group_interval: 5m      # повторить группу не чаще раза в 5 минут
+  repeat_interval: 4h     # не спамить тот же алерт чаще 4ч
+
+  routes:
+    # P0 — революционно. PagerDuty + Slack #incidents
+    - match:
+        severity: P0
+      receiver: pagerduty-critical
+      continue: true       # дублируется в Slack ниже
+    - match:
+        severity: P0
+      receiver: slack-incidents
+
+    # P1 — PagerDuty в рабочие часы
+    - match:
+        severity: P1
+      receiver: pagerduty-business-hours
+      active_time_intervals: [business-hours]
+
+    # P1 ночью — в Slack, ждёт утреннего oncall
+    - match:
+        severity: P1
+      receiver: slack-data-alerts
+      mute_time_intervals: [business-hours]
+
+    # P2 — рабочий канал, без paging
+    - match:
+        severity: P2
+      receiver: slack-data-alerts
+      group_wait: 2m       # больше окно группировки
+
+    # P3 — daily digest
+    - match:
+        severity: P3
+      receiver: email-digest
+      group_interval: 24h
+
+inhibit_rules:
+  # Если P0 на upstream, заглушить downstream P2/P3
+  - source_match:
+      severity: P0
+    target_match_re:
+      severity: P[23]
+    equal: [dataset]
+
+receivers:
+  - name: pagerduty-critical
+    pagerduty_configs:
+      - routing_key: ${PAGERDUTY_ROUTING_KEY_P0}
+        severity: critical
+
+  - name: pagerduty-business-hours
+    pagerduty_configs:
+      - routing_key: ${PAGERDUTY_ROUTING_KEY_P1}
+        severity: error
+
+  - name: slack-incidents
+    slack_configs:
+      - channel: '#data-incidents'
+        api_url: ${SLACK_WEBHOOK_INCIDENTS}
+
+  - name: slack-data-alerts
+    slack_configs:
+      - channel: '#data-alerts'
+        api_url: ${SLACK_WEBHOOK_DEFAULT}
+
+  - name: slack-default
+    slack_configs:
+      - channel: '#data-info'
+        api_url: ${SLACK_WEBHOOK_INFO}
+
+  - name: email-digest
+    email_configs:
+      - to: 'data-team@example.com'
+        send_resolved: false
+
+time_intervals:
+  - name: business-hours
+    time_intervals:
+      - weekdays: ['monday:friday']
+        times:
+          - start_time: '09:00'
+            end_time:   '18:00'
+        location: 'Europe/Tallinn'

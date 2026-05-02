@@ -1,0 +1,6 @@
+l0408a01	DE::Phase04::Storage	recall	DuckDB httpfs	Extension для S3-compatible reads (S3, MinIO, GCS, R2). INSTALL httpfs; LOAD httpfs.	duckdb;httpfs
+l0408a02	DE::Phase04::Storage	discrimination	DuckDB vs Athena	Athena: Glue catalog, serverless, AWS only, $5/TB. DuckDB: explicit paths, embedded, free, multi-cloud. Same SQL.	duckdb;athena
+l0408a03	DE::Phase04::Storage	application	MinIO setup в DuckDB	SET s3_endpoint='localhost:9000', s3_access_key_id, s3_secret_access_key, s3_use_ssl=false, s3_url_style='path'.	duckdb;minio
+l0408a04	DE::Phase04::Storage	application	Cheap Athena prototyping	Скопировать representative partition в MinIO. DuckDB iterate query без cost. Финал — Athena.	duckdb;cost
+l0408a05	DE::Phase04::Storage	recall	dbt-duckdb для dev	Local DuckDB target → MinIO Parquet. Production — Athena/Snowflake. Same models, fast iteration.	duckdb;dbt
+l0408a06	DE::Phase04::Storage	recall	DuckDB hive_partitioning syntax	read_parquet('s3://bucket/path/**/*.parquet', hive_partitioning=true). Partition cols — virtual.	duckdb;hive

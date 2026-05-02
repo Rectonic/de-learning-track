@@ -1,0 +1,6 @@
+l0805a01	DE::Phase08::Streaming	recall	Structured Streaming model	Unbounded DataFrame растёт per trigger interval. Spark micro-batches → DataFrame plan как в batch. Sink Kafka/Parquet/Delta/console. Output mode append/update/complete.	spark;streaming
+l0805a02	DE::Phase08::Streaming	discrimination	Output modes	append без agg (INSERT). update с aggregations (upsert JDBC/Cassandra). complete с aggregations + small result (console/dashboard).	spark;output-modes
+l0805a03	DE::Phase08::Streaming	application	Checkpoint purpose	Хранит Kafka offsets + state + progress. Без него restart = replay (duplicate) или loss. Per-query, write-once. На надёжный FS (S3 не /tmp).	spark;checkpoint
+l0805a04	DE::Phase08::Streaming	failure-mode	Shared checkpoint	Один checkpoint dir для разных queries перепишет state. Per-query strict. Удаление = fresh start.	spark;antipattern
+l0805a05	DE::Phase08::Streaming	discrimination	Micro-batch vs continuous	Micro-batch (default): trigger N sec, latency 100ms–sec, robust. Continuous: latency 1ms но ограниченный operator set. 95% prod = micro-batch.	spark;trigger
+l0805a06	DE::Phase08::Streaming	failure-mode	Duplicates after restart	Checkpoint потерян → startingOffsets=earliest → replay. Fixes: idempotent sink (Delta/Iceberg MERGE), dedup step, надёжный FS для checkpoint.	spark;exactly-once

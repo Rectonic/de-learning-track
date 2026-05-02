@@ -1,0 +1,7 @@
+l0206a01	DE::Phase02::Python	failure-mode	`try: ...\nexcept: pass` вокруг row — что плохо	Bad строки теряются вместе с причиной. Quarantine: записать row + error в bad partition — debuggable.	validation;quarantine
+l0206a02	DE::Phase02::Python	recall	4 уровня валидации	Schema (типы) → Domain (диапазоны/enum) → Referential (FK) → Business (логика). 1+2 в bronze, 3+4 в silver/gold.	validation;layers
+l0206a03	DE::Phase02::Python	application	Bad rows — формат хранения	JSONL: row как строка JSON + `_error` поле. Parquet требует фиксированную схему — не подходит для произвольно-кривых строк.	quarantine;format
+l0206a04	DE::Phase02::Python	application	Что в _validation.json	total, good, bad, bad_rate, reasons{kind:count}, started_at, completed_at, source_partition. Контракт для observability.	validation;report
+l0206a05	DE::Phase02::Python	application	Threshold pattern	<1%: silent quarantine. 1–5%: WARN. 5–20%: alert. >20%: abort run. Уровни настраиваются под источник.	validation;threshold
+l0206a06	DE::Phase02::Python	discrimination	Pydantic v2 vs ручная проверка dict	Pydantic: типы, constraints (ge/le/min_length), structured ValidationError с location. Ручной — pyramid of doom + плохая ошибка.	pydantic;validation
+l0206a07	DE::Phase02::Python	discrimination	DataValidationError — retry?	Нет. Retry того же row даст ту же ошибку — PermanentError. Quarantine + alert по threshold.	validation;retry

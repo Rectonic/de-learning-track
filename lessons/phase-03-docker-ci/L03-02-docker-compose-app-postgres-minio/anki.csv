@@ -1,0 +1,7 @@
+l0302a01	DE::Phase03::Docker	failure-mode	`depends_on: [db]` — что не так	Ждёт только process start, не readiness. App стартует до Postgres ready → Connection refused. Добавь `condition: service_healthy`.	compose;depends_on
+l0302a02	DE::Phase03::Docker	recall	pg_isready в healthcheck	`test: ["CMD", "pg_isready", "-U", "postgres"]`. Правильный сигнал что DB готова принимать connections.	compose;healthcheck
+l0302a03	DE::Phase03::Docker	discrimination	Named vs anonymous volume	Named: `pg_data:/var/lib/...` managed, переживает up/down. Anonymous: `:/var/lib/...` без имени, теряется неконтролируемо. Используй named.	compose;volumes
+l0302a04	DE::Phase03::Docker	application	compose.yml vs compose.override.yml	compose.yml: общий, в git. override: local-only (debug ports, bind mounts), в .gitignore. Compose автоматически мержит.	compose;override
+l0302a05	DE::Phase03::Docker	recall	Service-to-service connection	По имени сервиса: `postgres://postgres:5432/...` (не localhost!). Compose создаёт network `<project>_default`, встроенный DNS.	compose;networking
+l0302a06	DE::Phase03::Docker	discrimination	`down` vs `down -v`	down: убивает containers, volumes остаются. -v: вычищает и volumes — wipe. Используй -v для clean state.	compose;cleanup
+l0302a07	DE::Phase03::Docker	application	Healthcheck for app	Для load balancer / orchestrator: знают что app готов принимать запросы. В стеке — для зависимых сервисов через depends_on.	compose;healthcheck

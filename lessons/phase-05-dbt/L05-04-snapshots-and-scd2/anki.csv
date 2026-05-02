@@ -1,0 +1,6 @@
+l0504a01	DE::Phase05::dbt	recall	Snapshot — что делает	SCD2 history. Каждый run: compare source vs snapshot, expire changed (dbt_valid_to=now), insert new current.	dbt;snapshot
+l0504a02	DE::Phase05::dbt	discrimination	timestamp vs check strategy	timestamp: updated_at column (fast). check: compare check_cols list (no updated_at нужно).	dbt;snapshot
+l0504a03	DE::Phase05::dbt	recall	dbt-managed columns	dbt_scd_id (hash), dbt_updated_at, dbt_valid_from, dbt_valid_to (NULL=current).	dbt;snapshot;scd2
+l0504a04	DE::Phase05::dbt	application	As-of-date query	WHERE dbt_valid_from <= 'date' AND (dbt_valid_to IS NULL OR dbt_valid_to > 'date'). Historical state.	dbt;query
+l0504a05	DE::Phase05::dbt	discrimination	Snapshot vs incremental	Snapshot: SCD2 mutable dim. Incremental: append-only fact. Commands: dbt snapshot vs dbt run.	dbt;snapshot
+l0504a06	DE::Phase05::dbt	failure-mode	updated_at = ingested_at	Каждый ingest создаёт new version даже без изменений. Snapshot grows infinitely. Use business updated_at или check.	dbt;antipattern

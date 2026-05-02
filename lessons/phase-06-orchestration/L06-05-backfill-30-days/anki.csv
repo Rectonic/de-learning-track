@@ -1,0 +1,6 @@
+l0605a01	DE::Phase06::Backfill	recall	CLI команда backfill	airflow dags backfill <dag_id> --start-date X --end-date Y --reset-dagruns. Reset перезаписывает существующие. --rerun-failed-tasks для failed only.	airflow;backfill
+l0605a02	DE::Phase06::Backfill	discrimination	Idempotent vs destructive	Idempotent: delete_matching partition — backfill безопасен. Destructive: SCD2/append/MV — нужен snapshot + согласование. Спрашивать ДО запуска.	airflow;backfill
+l0605a03	DE::Phase06::Backfill	application	Pools для throttling	Ограничение к shared resources. pool='api_partner' slots=3 → к API не более 3 одновременных. Не зависит от max_active_runs DAG'а.	airflow;pools
+l0605a04	DE::Phase06::Backfill	failure-mode	Backfill упал посередине	Idempotent task → продолжить с упавшего дня: --start-date <fail_date> --end-date <orig_end> --reset-dagruns. Или --rerun-failed-tasks.	airflow;recovery
+l0605a05	DE::Phase06::Backfill	application	max_active_runs выбор	Default 16. Для backfill с тяжёлыми тасками: 2-4 чтобы не убить downstream/API/scheduler. Override в @dag(max_active_runs=...).	airflow;throttling
+l0605a06	DE::Phase06::Backfill	recall	Backfill runbook 7 секций	Trigger / Window (TZ!) / Pre-flight checks / Steps / Validation / Rollback / Resume. Пишется ДО запуска, не после.	airflow;runbook

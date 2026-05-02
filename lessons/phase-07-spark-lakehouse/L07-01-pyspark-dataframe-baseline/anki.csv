@@ -1,0 +1,7 @@
+l0701a01	DE::Phase07::Spark	discrimination	Transformation vs Action	Transformation lazy: select/filter/groupBy/join/withColumn — копят план. Action eager: show/count/collect/write — запускают физический план на executors.	spark;basics
+l0701a02	DE::Phase07::Spark	recall	Driver vs Executor	Driver: на твоей машине, описывает план, оркестрирует. Executor: на cluster, выполняет tasks над partition'ами. Driver НЕ для хранения данных.	spark;architecture
+l0701a03	DE::Phase07::Spark	application	shuffle.partitions tuning	Default 200. На local/малых данных — overkill (overhead). Снижай до 8-32. Prod: 100-1000 MB на partition. Меняй через spark.conf.set.	spark;perf
+l0701a04	DE::Phase07::Spark	failure-mode	collect() на больших данных	Driver OOM. Collect тянет ВСЕ rows в driver memory. Альтернативы: show(N), take(N), write parquet, foreach на executors.	spark;antipattern
+l0701a05	DE::Phase07::Spark	recall	Catalyst optimizer	Перекомбинирует логический план: column pruning, predicate pushdown, join reordering, constant folding. Результат — physical plan для executors.	spark;optimizer
+l0701a06	DE::Phase07::Spark	discrimination	DataFrame API vs spark.sql()	Под капотом одно и то же. SQL для агрегаций и сложных JOIN читаемее. DataFrame для column-wise + programmatic generation. Не догматично.	spark;api
+l0701a07	DE::Phase07::Spark	application	df.explain() как смотреть	Physical plan + optimized logical. df.explain(True) показывает все стадии (parsed → analyzed → optimized → physical). Первое при perf-проблемах.	spark;debugging

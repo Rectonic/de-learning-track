@@ -1,0 +1,6 @@
+l0507a01	DE::Phase05::dbt	recall	Seed — что	CSV в seeds/ → table при dbt seed. Git versioned. Static reference <1000 rows.	dbt;seed
+l0507a02	DE::Phase05::dbt	discrimination	Seed vs ingestion	Seed: static reference, rarely changes, in git. Ingestion: dynamic, large, daily, не в git.	dbt;seed
+l0507a03	DE::Phase05::dbt	application	column_types зачем	dbt infers types — иногда wrong (varchar вместо date). Explicit types prevent subtle bugs.	dbt;seed
+l0507a04	DE::Phase05::dbt	failure-mode	dbt seed без --full-refresh	APPENDS если schema mismatch → duplicates. После CSV change всегда --full-refresh.	dbt;antipattern
+l0507a05	DE::Phase05::dbt	application	Tests на seeds	Same syntax в _seeds.yml. not_null, unique, accepted_values. Проверка reference integrity.	dbt;tests
+l0507a06	DE::Phase05::dbt	failure-mode	Что НЕ seed	Sales (daily), user tables (>10K), PII/secrets, regular updates вне git workflow.	dbt;antipattern

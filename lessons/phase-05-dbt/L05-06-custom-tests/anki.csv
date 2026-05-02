@@ -1,0 +1,6 @@
+l0506a01	DE::Phase05::dbt	discrimination	Singular vs generic test	Singular: SQL file в tests/, one-off invariant. Generic: parameterized macro в tests/generic/, re-usable.	dbt;tests
+l0506a02	DE::Phase05::dbt	recall	Test passes когда	SELECT returns 0 rows. dbt counts(*). Empty = pass.	dbt;tests
+l0506a03	DE::Phase05::dbt	recall	severity варианты	error (default), warn. Plus warn_if / error_if thresholds. Critical = error, soft signal = warn.	dbt;severity
+l0506a04	DE::Phase05::dbt	application	Custom generic test syntax	{% test name(model, column_name) %} SELECT ... WHERE violation {% endtest %}. Schema.yml refs by name.	dbt;generic
+l0506a05	DE::Phase05::dbt	application	--store-failures debug	Записывает violating rows в audit table dbt_test__failures.X. SELECT * для investigation.	dbt;debug
+l0506a06	DE::Phase05::dbt	failure-mode	100K violations storage	Severity warn + warn_if/error_if + LIMIT. Alert by ratio (>1% of total), не by absolute count.	dbt;tests

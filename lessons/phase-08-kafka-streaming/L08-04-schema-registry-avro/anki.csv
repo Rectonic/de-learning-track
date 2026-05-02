@@ -1,0 +1,6 @@
+l0804a01	DE::Phase08::SchemaRegistry	recall	Schema Registry purpose	Хранит schemas с monotonic IDs. Producer добавляет 5-byte header (magic + schema_id) к payload. Consumer fetches schema by ID + cache. Schema-on-write.	kafka;schema-registry
+l0804a02	DE::Phase08::SchemaRegistry	discrimination	BACKWARD compatibility	Новый schema читает старые данные. Deploy: новые consumers первыми, потом producers. Default Confluent, подходит для 80% случаев.	kafka;compatibility
+l0804a03	DE::Phase08::SchemaRegistry	discrimination	FORWARD compatibility	Старый schema читает новые данные. Deploy: новые producers первыми, consumers догоняют. Use case: fast-moving producers.	kafka;compatibility
+l0804a04	DE::Phase08::SchemaRegistry	application	TopicNameStrategy	Subject = topic-value (или -key). Default Confluent. Один schema per topic. Multi-event требует TopicRecordNameStrategy с union types.	kafka;subjects
+l0804a05	DE::Phase08::SchemaRegistry	discrimination	Avro/JSON/Protobuf	Avro компактный binary + strong evolution, default Kafka. JSON Schema human-readable, толще. Protobuf компактный + numbered fields, gRPC ecosystem.	kafka;serialization
+l0804a06	DE::Phase08::SchemaRegistry	failure-mode	Field rename breaking	BACKWARD compat не позволит. Fixes: 1) добавить новое поле рядом с deprecated. 2) Avro aliases. 3) bump major version + новый subject + миграция.	kafka;evolution

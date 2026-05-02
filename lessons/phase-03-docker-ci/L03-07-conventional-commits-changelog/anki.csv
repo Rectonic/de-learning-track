@@ -1,0 +1,6 @@
+l0307a01	DE::Phase03::CI	recall	Conventional Commits — формат	`<type>(<scope>): <description>`. Type: feat/fix/docs/chore/refactor/test/perf. Scope optional. Description в imperative.	commits;convention
+l0307a02	DE::Phase03::CI	discrimination	feat vs fix vs BREAKING — semver	feat → minor (1.2 → 1.3). fix → patch (1.2 → 1.2.1). BREAKING (feat! или footer) → major (1.x → 2.0).	semver;commits
+l0307a03	DE::Phase03::CI	application	BREAKING CHANGE — синтаксис	`feat!: drop legacy auth` или footer `BREAKING CHANGE: basic auth removed`. Оба триггерят major bump.	commits;breaking
+l0307a04	DE::Phase03::CI	application	release-please flow	Watch main, parse conventional commits → открывает release PR с CHANGELOG и version bump. Merge → git tag + GitHub release.	release-please;automation
+l0307a05	DE::Phase03::CI	discrimination	chore vs refactor	chore: build/deps/config (depUpdate, ci tweak). refactor: код без change поведения (rename, extract). Оба не bump-ят semver.	commits;types
+l0307a06	DE::Phase03::CI	failure-mode	`WIP`, `final fix` — почему плохо	Бесполезный history, не парсится, теряется контекст. Используй type prefix + конкретное описание ЧТО и почему.	commits;quality

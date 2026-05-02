@@ -1,0 +1,6 @@
+l0607a01	DE::Phase06::Dagster	discrimination	Asset vs Task	Task: что запустить (job-thinking, Airflow). Asset: какие данные продюсируются (data-thinking, Dagster). Asset-граф первичен — lineage в коде, не выведен.	dagster;assets
+l0607a02	DE::Phase06::Dagster	recall	Зависимости в Dagster	Из имён аргументов: @asset def silver(bronze: DF) → silver зависит от bronze. Не нужны явные >>. Тип проверяется при materialization.	dagster;deps
+l0607a03	DE::Phase06::Dagster	recall	IO Manager	Решает куда положить return-значение @asset. Default — pickle на disk (только dev). Prod: parquet_io_manager (S3), snowflake_io_manager. Отделяет логику от storage.	dagster;io
+l0607a04	DE::Phase06::Dagster	discrimination	Airflow vs Dagster выбор	Airflow: time-series ETL, providers, MWAA, индустрия-стандарт. Dagster: analytics/ML assets, встроенный catalog + lineage, asset-thinking.	dagster;airflow
+l0607a05	DE::Phase06::Dagster	application	Asset Catalog	Список assets + lineage граф + last-materialized + metadata (rowcount, schema) + failures + ad-hoc materialization. Встроенный — фича Dagster.	dagster;catalog
+l0607a06	DE::Phase06::Dagster	application	dagster-dbt интеграция	Каждая dbt модель = Dagster asset нативно. Аналог Cosmos но глубже интегрирован: asset metadata + lineage в Asset Catalog.	dagster;dbt

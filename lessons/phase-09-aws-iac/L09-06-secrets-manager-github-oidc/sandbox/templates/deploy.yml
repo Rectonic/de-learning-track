@@ -1,0 +1,51 @@
+# .github/workflows/deploy.yml
+name: Deploy retail360 infra
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "infra/**"
+      - ".github/workflows/deploy.yml"
+  workflow_dispatch:
+
+permissions:
+  id-token: write   # ОБЯЗАТЕЛЬНО для OIDC JWT
+  contents: read
+
+env:
+  AWS_REGION: us-east-1
+  TF_VERSION: 1.7.5
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure AWS credentials via OIDC
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::REPLACE_ACCOUNT_ID:role/retail360-github-deploy
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Verify identity
+        run: aws sts get-caller-identity
+
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: ${{ env.TF_VERSION }}
+
+      - name: Terraform init
+        working-directory: infra/terraform/envs/dev
+        run: terraform init
+
+      - name: Terraform plan
+        working-directory: infra/terraform/envs/dev
+        run: terraform plan -out=tfplan
+
+      - name: Terraform apply
+        working-directory: infra/terraform/envs/dev
+        run: terraform apply tfplan

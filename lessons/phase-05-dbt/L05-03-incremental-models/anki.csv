@@ -1,0 +1,7 @@
+l0503a01	DE::Phase05::dbt	recall	Incremental — главное преимущество	Только новые/changed rows. ×10-100 быстрее на больших fact tables.	dbt;incremental
+l0503a02	DE::Phase05::dbt	application	is_incremental() macro	True если table existed AND не --full-refresh. Conditional WHERE для дельты.	dbt;jinja
+l0503a03	DE::Phase05::dbt	recall	4 incremental strategies	append (no dedup), merge (upsert by unique_key), delete+insert (postgres), insert_overwrite (partition Spark/BQ).	dbt;strategies
+l0503a04	DE::Phase05::dbt	application	Late-arriving rows lookback	where event_time > max(event_time) - interval '3 hours'. Trade-off: miss vs re-process. Type: 3h-7d.	dbt;late-events
+l0503a05	DE::Phase05::dbt	failure-mode	append + unique_key	append IGNORES unique_key — будут duplicates на re-runs. Для upsert — merge.	dbt;antipattern
+l0503a06	DE::Phase05::dbt	recall	on_schema_change варианты	ignore, append_new_columns, sync_all_columns (add+drop), fail. Production: sync_all_columns.	dbt;schema-change
+l0503a07	DE::Phase05::dbt	application	--full-refresh когда	Schema change, bug fix логики, clean rebuild. Полностью пересоздаёт incremental table.	dbt;full-refresh

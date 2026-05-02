@@ -1,0 +1,6 @@
+l0706a01	DE::Phase07::Pruning	recall	Partition pruning	Filter применяется к директориям ДО открытия файлов. WHERE date=X → открывает только partition directory date=X. I/O экономия в десятки раз.	spark;pruning
+l0706a02	DE::Phase07::Pruning	application	Какие filter'ы pruning	Equality (=), IN, BETWEEN, >=/<=. Главное: filter использует partition column напрямую, без cast или function.	spark;pruning
+l0706a03	DE::Phase07::Pruning	failure-mode	Function ломает pruning	WHERE year(order_date)=2026 — pruning не работает (function на col). Перепиши через range: order_date >= '2026-01-01' AND < '2027-01-01'.	spark;antipattern
+l0706a04	DE::Phase07::Pruning	application	Подтверждение pruning	df.explain(True) → ищи PartitionFilters: [...]. Пустой [] = не работает. Spark UI Stage Detail → Number of files read << total.	spark;debugging
+l0706a05	DE::Phase07::Pruning	failure-mode	Type inference mismatch	partition date_str=X inferred как date, filter со string → mismatch → no pruning. Fix: явная schema или partitionColumnTypeInference.enabled=false.	spark;types
+l0706a06	DE::Phase07::Pruning	application	Multi-level partition	region/date → filter по обоим открывает один directory. Высокий pruning power. Anti-pattern: high-cardinality (order_id) → millions directories.	spark;partitions

@@ -1,0 +1,6 @@
+l0308a01	DE::Phase03::Security	failure-mode	Secret committed — git rm достаточно?	Нет. История остаётся в reflog/forks. ROTATE secret немедленно; git filter-repo для cleanup; уведомь команду. Считай secret leaked.	security;secrets
+l0308a02	DE::Phase03::Security	application	Pre-commit gitleaks + CI — зачем оба	Pre-commit: быстрая обратная связь до push. CI: на full history ловит что pre-commit пропустил (разработчик не настроил local). Обе нужны.	security;gitleaks
+l0308a03	DE::Phase03::Security	recall	trivy ignore-unfixed: true	Пропускает CVE без fix (нечего сделать). Иначе build блокируется навечно. Когда fix выйдет — попадёт в scope.	security;trivy
+l0308a04	DE::Phase03::Security	discrimination	SAST vs DAST	SAST: статический анализ кода (gitleaks, ruff security). DAST: запуск приложения, зондирование извне. Для DE — SAST+image scan.	security;sast-dast
+l0308a05	DE::Phase03::Security	recall	Dependabot — что	GitHub bot, auto-PR на security/version updates deps. `.github/dependabot.yml` конфигурирует. Включай для production.	security;dependabot
+l0308a06	DE::Phase03::Security	recall	SECURITY.md — что туда	Responsible disclosure: email/advisory, supported versions, response time. Public repo обязан иметь.	security;disclosure
